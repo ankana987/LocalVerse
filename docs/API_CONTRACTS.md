@@ -50,3 +50,24 @@ Product creation requires `name` and numeric `price`; `description`, `image`, `c
 | `POST` | `/api/group-buys` | Create a group buy. |
 | `GET` | `/api/group-buys` | List group buys. |
 | `POST` | `/api/group-buys/:id/join` | Join a group buy by ID. |
+
+## 3D Island Integration
+
+The `IslandScene` component is exported from `client/src/features/island3d/`. The parent app supplies its destinations and handles navigation through `onSelectLocation`:
+
+```jsx
+<IslandScene
+  locations={ISLAND_LOCATIONS}
+  activeLocationId={selectedLocationId}
+  onSelectLocation={(locationId) => {
+    // The parent app handles navigation or opens a panel.
+  }}
+/>
+```
+
+The `locations` prop defaults to `ISLAND_LOCATIONS`; `activeLocationId` is optional. The callback receives one of these stable IDs:
+
+- `business-registration`
+- `digital-storefront`
+- `nearby-discovery`
+- `group-buying`

@@ -27,3 +27,14 @@ Product documents contain:
 - `category` (string)
 - `availability` (boolean, defaults to `true`)
 - `createdAt` and `updatedAt` (managed by Mongoose timestamps)
+
+## 3D Island Destination IDs
+
+The 3D island uses stable IDs to identify its marketplace destinations. Keep these values unchanged when connecting navigation or feature modules:
+
+| ID | Destination |
+| --- | --- |
+| `business-registration` | Business registration |
+| `digital-storefront` | Digital storefront |
+| `nearby-discovery` | Nearby discovery |
+| `group-buying` | Group buying |

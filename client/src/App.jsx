@@ -2,6 +2,9 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 import BusinessesListPage from './pages/BusinessesListPage.jsx'
 import BusinessRegisterPage from './pages/BusinessRegisterPage.jsx'
 import StorefrontPage from './pages/StorefrontPage.jsx'
+import { FeaturePlaceholder } from './components/common/FeaturePlaceholder.jsx'
+import { IslandLandingPage } from './app/router.jsx'
+import { DESTINATION_IDS } from './features/island3d/index.js'
 import './App.css'
 
 const copyrightYear = new Date().getFullYear()
@@ -44,6 +47,7 @@ function App() {
             <NavLink end to="/">
               Businesses
             </NavLink>
+            <NavLink to="/island">3D Island</NavLink>
             <NavLink to="/register">For business owners</NavLink>
           </nav>
           <NavLink className="button button-small button-dark header-cta" to="/register">
@@ -57,6 +61,18 @@ function App() {
         <Route path="/" element={<BusinessesListPage />} />
         <Route path="/register" element={<BusinessRegisterPage />} />
         <Route path="/business/:id" element={<StorefrontPage />} />
+        <Route path="/island" element={<IslandLandingPage />} />
+        <Route
+          path="/group-buying"
+          element={
+            <FeaturePlaceholder
+              title="Group Buying"
+              owner="Owned by Member 4"
+              locationId={DESTINATION_IDS.GROUP_BUYING}
+              description="Collaborative bulk-discount group orders will be integrated here."
+            />
+          }
+        />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 

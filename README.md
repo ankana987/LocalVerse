@@ -14,3 +14,19 @@ The platform combines immersive 3D visualization with AI-powered tools and commu
 
 ### 🎯 Our Vision
 To transform traditional local shopping into an engaging digital experience while empowering small businesses with accessible technology, better visibility, and smarter marketing tools.
+
+## Run the Client
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Create a production build with `npm run build` from the `client/` directory. The client uses `VITE_API_BASE_URL` for API requests; copy the root `.env.example` to `client/.env.local` when configuring a local backend. Do not put real secrets in committed files.
+
+## Interactive 3D Island
+
+The client includes a React Three Fiber island at `/island`. Its destinations report the stable IDs `business-registration`, `digital-storefront`, `nearby-discovery`, and `group-buying`; the app routes these to the corresponding existing marketplace pages or group-buying placeholder.
+
+See [API & Component Contracts](docs/API_CONTRACTS.md), [Shared Data Models](docs/DATA_MODELS.md), and [File Ownership & Team Boundaries](docs/FILE_OWNERSHIP.md) for integration details.
