@@ -9,6 +9,7 @@
 # Build output
 **/dist/
 **/dist-ssr/
+**/build/
 
 # Logs
 **/logs/
@@ -25,6 +26,7 @@
 !**/.vscode/extensions.json
 **/.idea/
 **/.DS_Store
+**/Thumbs.db
 **/*.suo
 **/*.ntvs*
 **/*.njsproj
