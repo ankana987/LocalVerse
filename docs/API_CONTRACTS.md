@@ -1,14 +1,23 @@
 # REST API Contracts
 
-All endpoints use the `/api` base path. Request and response payload details beyond the resource and operation are not specified yet.
+All endpoints use the `/api` base path. Successful responses use `{ "success": true, "data": ... }`; errors use `{ "success": false, "message": "...", "errors": ... }` when field validation details are available. Invalid IDs and payloads return `400`; missing resources return `404`.
+
+## Health
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Check that the API process is responding. |
 
 ## Businesses
 
 | Method | Path | Purpose |
 | --- | --- | --- |
 | `POST` | `/api/businesses` | Create a business. |
+| `GET` | `/api/businesses` | List businesses. |
 | `GET` | `/api/businesses/:id` | Retrieve a business by ID. |
 | `PUT` | `/api/businesses/:id` | Update a business by ID. |
+
+Business creation requires `name`, `category`, and `area`. `description`, `contact`, `address`, and `ownerId` are optional. Updates accept any non-empty subset of these fields.
 
 ## Products
 
@@ -17,6 +26,10 @@ All endpoints use the `/api` base path. Request and response payload details bey
 | `POST` | `/api/businesses/:businessId/products` | Create a product for a business. |
 | `GET` | `/api/businesses/:businessId/products` | List products for a business. |
 | `GET` | `/api/products/:id` | Retrieve a product by ID. |
+| `PUT` | `/api/products/:id` | Update a product by ID. |
+| `DELETE` | `/api/products/:id` | Delete a product by ID. |
+
+Product creation requires `name` and numeric `price`; `description`, `image`, `category`, and `availability` are optional. `businessId` is provided in the route. Product updates accept a non-empty subset of the product fields except `businessId`.
 
 ## Discovery
 

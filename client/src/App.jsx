@@ -1,121 +1,73 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { NavLink, Route, Routes } from 'react-router-dom'
+import BusinessesListPage from './pages/BusinessesListPage.jsx'
+import BusinessRegisterPage from './pages/BusinessRegisterPage.jsx'
+import StorefrontPage from './pages/StorefrontPage.jsx'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+const copyrightYear = new Date().getFullYear()
 
+function NotFoundPage() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="page-main narrow-page">
+      <div className="empty-state">
+        <span className="eyebrow">Page not found</span>
+        <h1>We couldn’t find that place.</h1>
+        <p>Head back to the directory and discover a local favorite.</p>
+        <NavLink className="button button-primary" to="/">
+          Explore businesses
+        </NavLink>
+      </div>
+    </main>
+  )
+}
 
-      <div className="ticks"></div>
+function App() {
+  return (
+    <div className="app-shell">
+      <header className="site-header">
+        <div className="header-inner">
+          <NavLink className="brand" to="/" aria-label="LocalVerse home">
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M5 22.5 15.8 5l11.3 17.5H5Z" fill="currentColor" />
+                <path d="m11 22.5 5.2-8.3 5.4 8.3H11Z" fill="#F6F7F1" />
+                <circle cx="23.8" cy="8" r="2.2" fill="#E5A45C" />
+              </svg>
+            </span>
+            <span className="brand-copy">
+              <strong>LocalVerse</strong>
+              <small>Good things, close to home</small>
+            </span>
+          </NavLink>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <nav className="main-nav" aria-label="Main navigation">
+            <NavLink end to="/">
+              Businesses
+            </NavLink>
+            <NavLink to="/register">For business owners</NavLink>
+          </nav>
+          <NavLink className="button button-small button-dark header-cta" to="/register">
+            Add your business
+            <span aria-hidden="true">↗</span>
+          </NavLink>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <Routes>
+        <Route path="/" element={<BusinessesListPage />} />
+        <Route path="/register" element={<BusinessRegisterPage />} />
+        <Route path="/business/:id" element={<StorefrontPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+
+      <footer className="site-footer">
+        <NavLink className="footer-brand" to="/">
+          LocalVerse
+        </NavLink>
+        <span>Rooted nearby. Made for everyone.</span>
+        <span>© {copyrightYear} LocalVerse</span>
+      </footer>
+    </div>
   )
 }
 
