@@ -4,6 +4,7 @@ import BusinessRegisterPage from './pages/BusinessRegisterPage.jsx'
 import StorefrontPage from './pages/StorefrontPage.jsx'
 import AIMarketingPage from './features/marketing/AIMarketingPage.jsx'
 import GroupBuyPage from './features/groupBuying/GroupBuyPage.jsx'
+import { IslandLandingPage } from './app/router.jsx'
 import './App.css'
 
 const copyrightYear = new Date().getFullYear()
@@ -50,6 +51,7 @@ function App() {
             </NavLink>
             <NavLink to="/ai-marketing">AI Marketing</NavLink>
             <NavLink className="nav-group-buying" to="/group-buying">Group Buying</NavLink>
+            <NavLink to="/island">3D Island</NavLink>
           </nav>
           <NavLink className="button button-small button-dark header-cta" to="/register">
             Add your business
@@ -64,6 +66,7 @@ function App() {
         <Route path="/business/:id" element={<StorefrontPage />} />
         <Route path="/ai-marketing" element={<AIMarketingPage />} />
         <Route path="/group-buying" element={<GroupBuyPage />} />
+        <Route path="/island" element={<IslandLandingPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
