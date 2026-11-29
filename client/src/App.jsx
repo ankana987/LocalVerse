@@ -31,9 +31,8 @@ function App() {
           <NavLink className="brand" to="/" aria-label="LocalVerse home">
             <span className="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 32 32" fill="none">
-                <path d="M5 22.5 15.8 5l11.3 17.5H5Z" fill="currentColor" />
-                <path d="m11 22.5 5.2-8.3 5.4 8.3H11Z" fill="#F6F7F1" />
-                <circle cx="23.8" cy="8" r="2.2" fill="#E5A45C" />
+                <path d="M6 13h20v14H6zM4 13l2-7h20l2 7" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                <path d="M4 13a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0M12 27v-8h8v8" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
               </svg>
             </span>
             <span className="brand-copy">

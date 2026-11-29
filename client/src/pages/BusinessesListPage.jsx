@@ -14,7 +14,7 @@ function BusinessCard({ business, index }) {
     <Link
       className="business-card"
       to={`/business/${business._id}`}
-      style={{ '--card-accent': ['#dce9dc', '#f4e6d5', '#e3e1f1'][index % 3] }}
+      style={{ '--card-accent': ['#ede3ff', '#e4d8ff', '#f0eaff'][index % 3] }}
     >
       <div className="business-card-top">
         <span className="business-avatar">{initials || 'LV'}</span>
@@ -100,18 +100,47 @@ function BusinessesListPage() {
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <div className="hero-sun" />
-          <div className="hero-hill hero-hill-back" />
-          <div className="hero-hill hero-hill-front" />
+          <span className="hero-orb hero-orb-one" />
+          <span className="hero-orb hero-orb-two" />
+          <span className="hero-orb hero-orb-three" />
+          <span className="hero-spark hero-spark-one">✧</span>
+          <span className="hero-spark hero-spark-two">✦</span>
+          <span className="hero-spark hero-spark-three">✧</span>
+          <div className="market-scene">
+            <div className="market-sign">
+              <span className="market-sign-icon">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path d="M7 13h18v13H7zM5 13l2-7h18l2 7" />
+                  <path d="M5 13a4 4 0 0 0 8 0 4 4 0 0 0 8 0 4 4 0 0 0 8 0M12 26v-7h8v7" />
+                </svg>
+              </span>
+              <span><strong>Local finds</strong><small>little shops, big magic</small></span>
+              <span className="market-open-dot" />
+            </div>
+            <div className="market-awning"><i /><i /><i /><i /><i /></div>
+            <div className="market-window">
+              <div className="market-shelf">
+                <span className="shelf-item shelf-item-one">✿</span>
+                <span className="shelf-item shelf-item-two">◒</span>
+                <span className="shelf-item shelf-item-three">✦</span>
+              </div>
+              <div className="market-shelf market-shelf-lower">
+                <span className="shelf-item shelf-item-four">◈</span>
+                <span className="shelf-item shelf-item-five">✧</span>
+                <span className="shelf-item shelf-item-six">❋</span>
+              </div>
+            </div>
+            <div className="market-base">
+              <span>MADE AROUND HERE</span><span>✦</span><span>OPEN TO ALL</span>
+            </div>
+          </div>
           <div className="hero-note">
-            <span className="hero-note-icon">✳</span>
+            <span className="hero-note-icon">✦</span>
             <span>
-              <strong>Small shops.</strong>
-              <small>Big neighborhood energy.</small>
+              <strong>Find your kind of magic.</strong>
+              <small>One neighborhood shop at a time.</small>
             </span>
           </div>
-          <span className="hero-spark hero-spark-one">✳</span>
-          <span className="hero-spark hero-spark-two">✦</span>
         </div>
         <div className="hero-bottom">
           <span>LOCAL FINDS, REAL PEOPLE</span>
