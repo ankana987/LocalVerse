@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { createBusiness } from '../services/api.js'
+import './BusinessRegisterPage.css'
 
 const initialForm = {
   name: '',
@@ -61,6 +62,51 @@ function BusinessRegisterPage() {
           Set up your free storefront and give your community a closer look at
           what makes your business special.
         </p>
+        <div className="owner-market-art" aria-hidden="true">
+          <div className="owner-market-glow" />
+          <div className="owner-market-orbit" />
+          <span className="owner-market-spark owner-market-spark-one">✦</span>
+          <span className="owner-market-spark owner-market-spark-two">✧</span>
+          <span className="owner-market-spark owner-market-spark-three">•</span>
+          <div className="owner-market-float owner-market-float-left">
+            <span>LOCAL FINDS</span>
+            <strong>Made nearby</strong>
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="owner-market-float owner-market-float-right">
+            <span className="owner-market-float-cart">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M5 6h2.5l2.2 12.5h12.7L25 10H9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M11 13h11m-10.5 3h9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <circle cx="12" cy="23" r="1.7" fill="currentColor" />
+                <circle cx="22" cy="23" r="1.7" fill="currentColor" />
+              </svg>
+            </span>
+            <span>YOUR SHOP</span>
+          </div>
+          <div className="owner-market-stall">
+            <div className="owner-market-sign">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M5 6h2.5l2.2 12.5h12.7L25 10H9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M11 13h11m-10.5 3h9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <circle cx="12" cy="23" r="1.7" fill="currentColor" />
+                <circle cx="22" cy="23" r="1.7" fill="currentColor" />
+              </svg>
+            </div>
+            <div className="owner-market-awning" />
+            <div className="owner-market-window">
+              <i className="owner-market-product owner-market-product-one" />
+              <i className="owner-market-product owner-market-product-two" />
+              <i className="owner-market-product owner-market-product-three" />
+              <i className="owner-market-product owner-market-product-four" />
+              <span className="owner-market-shelf" />
+            </div>
+            <div className="owner-market-counter" />
+          </div>
+          <span className="owner-market-caption">A LITTLE SHOP, A LOT OF HEART</span>
+        </div>
         <div className="register-aside">
           <span className="register-aside-icon" aria-hidden="true">✳</span>
           <p>
