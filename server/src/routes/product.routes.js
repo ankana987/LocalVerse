@@ -15,6 +15,7 @@ businessProductsRouter.get(
 );
 
 const productsRouter = express.Router();
+productsRouter.get('/', productController.listProducts);
 productsRouter.get('/:id', validateObjectId('id'), productController.getProduct);
 productsRouter.put('/:id', validateObjectId('id'), productController.updateProduct);
 productsRouter.delete('/:id', validateObjectId('id'), productController.deleteProduct);

@@ -1541,7 +1541,7 @@
     font-size: 10px;
   }
 
-  .main-nav a:last-child {
+  .main-nav .nav-business-owner {
     display: none;
   }
 
@@ -1831,7 +1831,7 @@
   }
 
   .header-cta {
-    padding: 0 9px;
+    display: none;
   }
 
   .product-grid {

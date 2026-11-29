@@ -8,7 +8,7 @@ All output is a draft requiring seller review.`;
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
-export async function generateMarketingCopy(input) {
+async function generateMarketingCopy(input) {
   const key = process.env.GEMINI_API_KEY;
   const model = process.env.GEMINI_MODEL;
   if (!key || !model) throw fail(503, 'AI service not configured');
@@ -52,3 +52,5 @@ Offer: ${input.offerDetails || 'none (do not mention any offer)'}`;
     throw fail(502, 'AI returned an unreadable response. Please retry.');
   }
 }
+
+module.exports = { generateMarketingCopy };

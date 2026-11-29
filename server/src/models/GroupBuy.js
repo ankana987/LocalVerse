@@ -1,4 +1,5 @@
-import mongoose from 'mongoose';
+const mongoose = require('mongoose');
+
 const groupBuySchema = new mongoose.Schema({
   productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true, index: true },
   businessId: { type: mongoose.Schema.Types.ObjectId, ref: 'Business', required: true, index: true },
@@ -10,4 +11,5 @@ const groupBuySchema = new mongoose.Schema({
   status: { type: String, enum: ['ACTIVE', 'COMPLETED', 'EXPIRED', 'CANCELLED'], default: 'ACTIVE', index: true },
   offerDetails: { type: String, default: '' },
 }, { timestamps: true });
-export default mongoose.model('GroupBuy', groupBuySchema);
+
+module.exports = mongoose.model('GroupBuy', groupBuySchema);

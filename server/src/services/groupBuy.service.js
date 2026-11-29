@@ -1,5 +1,5 @@
-import mongoose from 'mongoose';
-import GroupBuy from '../models/GroupBuy.js';
+const mongoose = require('mongoose');
+const GroupBuy = require('../models/GroupBuy');
 
 const err = (status, message) => Object.assign(new Error(message), { status });
 const expireStale = () => GroupBuy.updateMany({ status: 'ACTIVE', deadline: { $lte: new Date() } }, { status: 'EXPIRED' });
@@ -11,7 +11,7 @@ async function assertExists(modelName, id) {
     throw err(404, `${modelName} not found`);
 }
 
-export async function list({ status, productId, businessId }) {
+async function list({ status, productId, businessId }) {
   await expireStale();
   const q = {};
   if (status) q.status = status;
@@ -20,7 +20,7 @@ export async function list({ status, productId, businessId }) {
   return GroupBuy.find(q).sort({ createdAt: -1 }).select('-participants').lean();
 }
 
-export async function getById(id) {
+async function getById(id) {
   if (!mongoose.isValidObjectId(id)) throw err(400, 'Invalid id');
   await expireStale();
   const g = await GroupBuy.findById(id).select('-participants').lean();
@@ -28,13 +28,13 @@ export async function getById(id) {
   return g;
 }
 
-export async function create(userId, data) {
+async function create(userId, data) {
   await assertExists('Product', data.productId);
   await assertExists('Business', data.businessId);
   return GroupBuy.create({ ...data, createdByUserId: userId }); // creator = organizer, not auto-joined
 }
 
-export async function join(id, userId) {
+async function join(id, userId) {
   if (!mongoose.isValidObjectId(id)) throw err(400, 'Invalid id');
   await expireStale();
   // Atomic: succeeds only if active, not expired, and user not already joined
@@ -55,3 +55,5 @@ export async function join(id, userId) {
   const f = done || g;
   return { groupBuyId: f._id, currentQuantity: f.currentQuantity, targetQuantity: f.targetQuantity, status: f.status, deadline: f.deadline };
 }
+
+module.exports = { list, getById, create, join };
