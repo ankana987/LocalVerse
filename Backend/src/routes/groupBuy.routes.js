@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { requireAuth } from '../middleware/auth.js';
+import { validateRequest } from '../middleware/validateRequest.js';
+import { createGroupBuySchema } from '../validators/groupBuy.validator.js';
+import * as c from '../controllers/groupBuy.controller.js';
+const router = Router();
+router.get('/', c.list);
+router.get('/:id', c.getOne);
+router.post('/', requireAuth, validateRequest(createGroupBuySchema), c.create);
+router.post('/:id/join', requireAuth, c.join);
+export default router;
