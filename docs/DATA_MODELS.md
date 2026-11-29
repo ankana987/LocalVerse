@@ -4,26 +4,26 @@
 
 Business documents contain:
 
-- `_id`
-- `name`
-- `category`
-- `description`
-- `contact`
-- `area`
-- `address`
-- `ownerId`
-- `createdAt`
+- `_id` (MongoDB ObjectId)
+- `name` (required string)
+- `category` (required string)
+- `description` (string)
+- `contact` (string; phone or email)
+- `area` (required string)
+- `address` (string)
+- `ownerId` (string)
+- `createdAt` and `updatedAt` (managed by Mongoose timestamps)
 
 ## Product
 
 Product documents contain:
 
-- `_id`
-- `businessId`
-- `name`
-- `description`
-- `price`
-- `image`
-- `category`
-- `availability`
-- `createdAt`
+- `_id` (MongoDB ObjectId)
+- `businessId` (required ObjectId reference to `Business`)
+- `name` (required string)
+- `description` (string)
+- `price` (required non-negative number)
+- `image` (string)
+- `category` (string)
+- `availability` (boolean, defaults to `true`)
+- `createdAt` and `updatedAt` (managed by Mongoose timestamps)
