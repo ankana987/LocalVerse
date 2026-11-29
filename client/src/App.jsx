@@ -4,6 +4,7 @@ import BusinessRegisterPage from './pages/BusinessRegisterPage.jsx'
 import StorefrontPage from './pages/StorefrontPage.jsx'
 import AIMarketingPage from './features/marketing/AIMarketingPage.jsx'
 import GroupBuyPage from './features/groupBuying/GroupBuyPage.jsx'
+import DiscoveryPage from './features/discovery/pages/DiscoveryPage.jsx'
 import './App.css'
 
 const copyrightYear = new Date().getFullYear()
@@ -61,6 +62,7 @@ function App() {
 
       <Routes>
         <Route path="/" element={<BusinessesListPage />} />
+        <Route path="/discovery" element={<DiscoveryPage />} />
         <Route path="/register" element={<BusinessRegisterPage />} />
         <Route path="/business/:id" element={<StorefrontPage />} />
         <Route path="/ai-marketing" element={<AIMarketingPage />} />
