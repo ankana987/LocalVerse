@@ -49,7 +49,7 @@ function App() {
               For business owners
             </NavLink>
             <NavLink to="/ai-marketing">AI Marketing</NavLink>
-            <NavLink to="/group-buying">Group Buying</NavLink>
+            <NavLink className="nav-group-buying" to="/group-buying">Group Buying</NavLink>
           </nav>
           <NavLink className="button button-small button-dark header-cta" to="/register">
             Add your business
