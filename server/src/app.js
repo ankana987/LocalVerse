@@ -2,6 +2,8 @@ const express = require('express');
 const cors = require('cors');
 const businessRoutes = require('./routes/business.routes');
 const { businessProductsRouter, productsRouter } = require('./routes/product.routes');
+const aiMarketingRoutes = require('./routes/aiMarketing.routes');
+const groupBuyRoutes = require('./routes/groupBuy.routes');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -17,6 +19,8 @@ app.get('/api/health', (req, res) => {
 app.use('/api/businesses/:businessId/products', businessProductsRouter);
 app.use('/api/businesses', businessRoutes);
 app.use('/api/products', productsRouter);
+app.use('/api/ai', aiMarketingRoutes);
+app.use('/api/group-buys', groupBuyRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -47,6 +47,11 @@ async function getProduct(req, res) {
   res.json({ success: true, data: product });
 }
 
+async function listProducts(req, res) {
+  const products = await Product.find().sort({ createdAt: -1 });
+  res.json({ success: true, data: products });
+}
+
 async function updateProduct(req, res) {
   const errors = validateProductPayload(req.body, { partial: true });
   if (Object.keys(errors).length > 0) {
@@ -75,6 +80,7 @@ async function deleteProduct(req, res) {
 
 module.exports = {
   createProduct,
+  listProducts,
   listProductsForBusiness,
   getProduct,
   updateProduct,
