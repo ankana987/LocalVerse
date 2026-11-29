@@ -1,0 +1,661 @@
+.ai-marketing-page {
+  --market-ink: #532f3b;
+  --market-muted: #916d72;
+  --market-orange: #ef8952;
+  --market-pink: #e96d91;
+  --market-gold: #eab94e;
+  --market-cream: #fff8f0;
+  --market-line: #f0dfd6;
+  color: var(--market-ink);
+}
+
+.ai-marketing-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 340px;
+  padding: 48px clamp(28px, 6vw, 75px);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.72fr);
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 79% 17%, rgb(255 220 145 / 78%), transparent 29%),
+    radial-gradient(ellipse at 100% 80%, rgb(241 147 166 / 66%), transparent 42%),
+    linear-gradient(118deg, #fff0dc 0%, #ffe1d1 42%, #f9d1d8 100%);
+  box-shadow: 0 24px 60px rgb(124 64 66 / 10%);
+}
+
+.ai-marketing-hero::before,
+.ai-marketing-hero::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgb(255 255 255 / 45%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.ai-marketing-hero::before {
+  top: -245px;
+  right: 3%;
+  width: 430px;
+  height: 430px;
+}
+
+.ai-marketing-hero::after {
+  top: -300px;
+  right: -5%;
+  width: 550px;
+  height: 550px;
+}
+
+.ai-marketing-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+
+.ai-marketing-eyebrow,
+.ai-marketing-promise {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #a75951;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ai-marketing-eyebrow-icon,
+.ai-marketing-card-icon,
+.ai-marketing-preview-icon {
+  width: 37px;
+  height: 37px;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff9e8;
+  background: linear-gradient(145deg, #f1ad59, #e77e83);
+  box-shadow: 0 8px 18px rgb(183 91 77 / 20%);
+}
+
+.ai-marketing-eyebrow-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ai-marketing-hero h1 {
+  margin: 20px 0 14px;
+  color: #55333c;
+  font-family: var(--serif);
+  font-size: clamp(42px, 5vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.99;
+}
+
+.ai-marketing-hero h1 em {
+  color: #cf6476;
+  font-weight: 500;
+}
+
+.ai-marketing-hero-copy > p {
+  max-width: 460px;
+  margin: 0;
+  color: #805c62;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ai-marketing-promise {
+  margin-top: 21px;
+  color: #a9685d;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.ai-marketing-promise span {
+  color: #e5a84f;
+  font-size: 17px;
+  text-shadow: 0 0 12px rgb(234 185 78 / 74%);
+}
+
+.ai-marketing-art {
+  position: relative;
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+}
+
+.ai-art-halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgb(255 255 255 / 50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 249 216 / 75%) 0 32%, rgb(255 230 186 / 24%) 33% 60%, transparent 61%);
+  box-shadow: 0 0 55px rgb(255 223 165 / 52%);
+  transform: translate(-50%, -50%);
+}
+
+.ai-art-card {
+  position: relative;
+  z-index: 1;
+  width: min(260px, 80%);
+  min-height: 170px;
+  padding: 24px 22px;
+  border: 1px solid rgb(255 255 255 / 78%);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgb(255 253 243 / 95%), rgb(255 238 218 / 88%));
+  box-shadow: 0 17px 38px rgb(138 75 73 / 17%);
+  transform: rotate(-5deg);
+}
+
+.ai-art-card-kicker {
+  display: block;
+  color: #bb755d;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+}
+
+.ai-art-card-line {
+  height: 7px;
+  margin-top: 15px;
+  border-radius: 99px;
+  display: block;
+  background: linear-gradient(90deg, #e89a67, #efc98c);
+  opacity: 0.68;
+}
+
+.ai-art-card-line + .ai-art-card-line {
+  margin-top: 9px;
+}
+
+.line-long { width: 88%; }
+.line-medium { width: 68%; }
+.line-short { width: 48%; }
+
+.ai-art-card-stamp {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgb(255 255 255 / 76%);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff8e6;
+  background: linear-gradient(145deg, #eaa84f, #df7189);
+  box-shadow: 0 5px 14px rgb(197 113 79 / 23%);
+}
+
+.ai-art-card-stamp svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ai-art-caption {
+  position: absolute;
+  z-index: 2;
+  right: 13%;
+  bottom: 13px;
+  color: #a77773;
+  font-family: var(--serif);
+  font-size: 11px;
+  font-style: italic;
+  transform: rotate(-3deg);
+}
+
+.ai-art-spark {
+  position: absolute;
+  z-index: 2;
+  color: #fff9d6;
+  text-shadow: 0 0 12px #fff4bd, 0 0 24px rgb(238 167 72 / 85%);
+  animation: ai-sparkle-float 3.8s ease-in-out infinite;
+}
+
+.ai-art-spark-one {
+  top: 24px;
+  left: 13%;
+  font-size: 23px;
+}
+
+.ai-art-spark-two {
+  top: 76px;
+  right: 4%;
+  font-size: 29px;
+  animation-delay: -1.3s;
+}
+
+.ai-art-spark-three {
+  bottom: 59px;
+  left: 19%;
+  font-size: 29px;
+  animation-delay: -2.1s;
+}
+
+.ai-marketing-workspace {
+  margin-top: 38px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: 23px;
+}
+
+.ai-marketing-form-card,
+.ai-marketing-preview {
+  min-width: 0;
+  padding: 25px;
+  border: 1px solid #f0dfd6;
+  border-radius: 22px;
+  background: #fffdfa;
+  box-shadow: 0 13px 30px rgb(112 63 65 / 6%);
+}
+
+.ai-marketing-form-card {
+  background:
+    radial-gradient(circle at 100% 0, rgb(255 226 192 / 43%), transparent 34%),
+    #fffdfa;
+}
+
+.ai-marketing-card-heading,
+.ai-marketing-preview-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ai-marketing-card-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 15px;
+}
+
+.ai-marketing-card-icon svg,
+.ai-marketing-preview-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ai-marketing-section-kicker {
+  color: #bb755d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.ai-marketing-card-heading h2,
+.ai-marketing-preview-heading h2 {
+  margin: 3px 0 0;
+  color: #593b41;
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.ai-marketing-intro {
+  margin: 14px 0 20px;
+  color: #8c7371;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.ai-marketing-field {
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #745a5b;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.ai-marketing-field > span {
+  color: #aa928e;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.ai-marketing-field .required-mark {
+  display: inline;
+  color: #d76778;
+  font-size: inherit;
+  font-weight: 800;
+}
+
+.ai-marketing-field input,
+.ai-marketing-field select,
+.ai-marketing-field textarea {
+  width: 100%;
+  min-height: 41px;
+  padding: 10px 12px;
+  border: 1px solid #eedfd7;
+  border-radius: 10px;
+  color: #583f43;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 450;
+}
+
+.ai-marketing-field textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.ai-marketing-field input::placeholder,
+.ai-marketing-field textarea::placeholder {
+  color: #b19d98;
+}
+
+.ai-marketing-field input:focus,
+.ai-marketing-field select:focus,
+.ai-marketing-field textarea:focus {
+  border-color: #e9a169;
+  outline: 3px solid rgb(233 161 105 / 18%);
+}
+
+.ai-marketing-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.ai-marketing-field-error,
+.ai-marketing-products-note {
+  margin: -7px 0 13px;
+  color: #a6575d;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.ai-marketing-products-note {
+  padding: 9px 11px;
+  border-radius: 9px;
+  color: #8b6a58;
+  background: #fff2dd;
+}
+
+.ai-marketing-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ai-marketing-button,
+.ai-marketing-copy-button {
+  min-height: 41px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 750;
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.ai-marketing-button:hover:not(:disabled),
+.ai-marketing-copy-button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.ai-marketing-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.ai-marketing-button-primary {
+  min-width: 190px;
+  color: #fffaf1;
+  background: linear-gradient(110deg, #e98c4e, #df6e83);
+  box-shadow: 0 9px 20px rgb(210 111 92 / 20%);
+}
+
+.ai-marketing-button-primary span {
+  color: #ffe6a3;
+  font-size: 14px;
+}
+
+.ai-marketing-button-quiet {
+  color: #955f60;
+  background: #ffecdf;
+}
+
+.ai-marketing-footnote {
+  margin: 13px 0 0;
+  color: #a08a86;
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.ai-marketing-preview {
+  background:
+    radial-gradient(circle at 100% 0, rgb(255 231 204 / 46%), transparent 37%),
+    #fffdfa;
+}
+
+.ai-marketing-preview-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 15px;
+}
+
+.ai-marketing-preview-state {
+  min-height: 300px;
+  margin-top: 20px;
+  padding: 25px;
+  border: 1px dashed #e8cfc4;
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #8d6a6b;
+  text-align: center;
+}
+
+.ai-marketing-preview-state h3 {
+  margin: 14px 0 6px;
+  color: #634248;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.ai-marketing-preview-state p {
+  max-width: 290px;
+  margin: 0;
+  color: #967a79;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.ai-marketing-empty-mark {
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff8e6;
+  background: linear-gradient(145deg, #f0ad54, #e17687);
+  box-shadow: 0 8px 20px rgb(203 114 83 / 22%);
+}
+
+.ai-marketing-empty-mark svg {
+  width: 27px;
+  height: 27px;
+}
+
+.ai-marketing-drafts {
+  margin-top: 20px;
+}
+
+.ai-marketing-draft-note {
+  margin: 0 0 16px;
+  padding: 11px 12px;
+  border: 1px solid #f3e2be;
+  border-radius: 10px;
+  color: #89663c;
+  background: #fff6df;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.ai-marketing-draft-note span {
+  margin-right: 6px;
+  color: #d49b3f;
+}
+
+.ai-marketing-drafts .ai-marketing-field {
+  margin-bottom: 8px;
+}
+
+.ai-marketing-drafts .ai-marketing-field textarea {
+  background: #fff;
+}
+
+.ai-marketing-copy-button {
+  min-height: 31px;
+  margin: 0 0 16px;
+  padding: 0 11px;
+  color: #985d56;
+  background: #ffeddd;
+  font-size: 9px;
+}
+
+.ai-marketing-copy-notice {
+  margin: 2px 0 0;
+  color: #8a6657;
+  font-size: 9px;
+}
+
+.ai-marketing-error {
+  margin-top: 20px;
+  padding: 17px;
+  border: 1px solid #f1d2d0;
+  border-radius: 14px;
+  color: #80565a;
+  background: #fff4f1;
+}
+
+.ai-marketing-error strong {
+  color: #75464f;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.ai-marketing-error p {
+  margin: 7px 0 13px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.ai-marketing-loader {
+  width: 29px;
+  height: 29px;
+  margin-bottom: 14px;
+  border: 3px solid #f5dfd1;
+  border-top-color: #df7c75;
+  border-radius: 50%;
+  animation: ai-marketing-spin 800ms linear infinite;
+}
+
+@keyframes ai-sparkle-float {
+  0%, 100% { transform: translateY(0) scale(0.94); opacity: 0.72; }
+  50% { transform: translateY(-9px) scale(1.08); opacity: 1; }
+}
+
+@keyframes ai-marketing-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .ai-marketing-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 0.72fr);
+    padding-right: 34px;
+    padding-left: 42px;
+  }
+
+  .ai-marketing-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .ai-marketing-hero {
+    min-height: auto;
+    padding: 35px 25px 29px;
+    grid-template-columns: 1fr;
+  }
+
+  .ai-marketing-hero h1 {
+    font-size: clamp(43px, 11vw, 59px);
+  }
+
+  .ai-marketing-art {
+    min-height: 220px;
+    margin-top: 8px;
+  }
+
+  .ai-marketing-workspace {
+    margin-top: 27px;
+    gap: 16px;
+  }
+
+  .ai-marketing-form-card,
+  .ai-marketing-preview {
+    padding: 19px;
+  }
+
+  .ai-marketing-field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .ai-marketing-eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .ai-marketing-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ai-marketing-button-primary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-art-spark,
+  .ai-marketing-loader {
+    animation: none;
+  }
+
+  .ai-marketing-button,
+  .ai-marketing-copy-button {
+    transition: none;
+  }
+}
