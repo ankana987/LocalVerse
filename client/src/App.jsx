@@ -2,6 +2,8 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 import BusinessesListPage from './pages/BusinessesListPage.jsx'
 import BusinessRegisterPage from './pages/BusinessRegisterPage.jsx'
 import StorefrontPage from './pages/StorefrontPage.jsx'
+import AIMarketingPage from './features/marketing/AIMarketingPage.jsx'
+import GroupBuyPage from './features/groupBuying/GroupBuyPage.jsx'
 import './App.css'
 
 const copyrightYear = new Date().getFullYear()
@@ -44,7 +46,11 @@ function App() {
             <NavLink end to="/">
               Businesses
             </NavLink>
-            <NavLink to="/register">For business owners</NavLink>
+            <NavLink className="nav-business-owner" to="/register">
+              For business owners
+            </NavLink>
+            <NavLink to="/ai-marketing">AI Marketing</NavLink>
+            <NavLink to="/group-buying">Group Buying</NavLink>
           </nav>
           <NavLink className="button button-small button-dark header-cta" to="/register">
             Add your business
@@ -57,6 +63,8 @@ function App() {
         <Route path="/" element={<BusinessesListPage />} />
         <Route path="/register" element={<BusinessRegisterPage />} />
         <Route path="/business/:id" element={<StorefrontPage />} />
+        <Route path="/ai-marketing" element={<AIMarketingPage />} />
+        <Route path="/group-buying" element={<GroupBuyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
 
