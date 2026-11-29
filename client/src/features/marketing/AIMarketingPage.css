@@ -1,10 +1,11 @@
 .ai-marketing-page {
-  --ai-ink: #174b4d;
-  --ai-muted: #638385;
-  --ai-teal: #159e9b;
-  --ai-turquoise: #45d0c3;
-  --ai-mint: #e9fff7;
-  --ai-line: #d3eee7;
+  --ai-ink: #3d4b16;
+  --ai-body: #606d35;
+  --ai-lime: #c9ef38;
+  --ai-chartreuse: #e2ff51;
+  --ai-gold: #ffe16a;
+  --ai-ivory: #fffef0;
+  --ai-line: #e7edb9;
   color: var(--ai-ink);
 }
 
@@ -14,23 +15,23 @@
   min-height: 360px;
   padding: 48px clamp(28px, 6vw, 75px);
   overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 82%);
+  border: 1px solid rgb(255 255 255 / 90%);
   border-radius: 30px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 0.76fr);
   align-items: center;
   background:
-    radial-gradient(ellipse at 78% 17%, rgb(255 255 255 / 94%), transparent 29%),
-    radial-gradient(ellipse at 100% 80%, rgb(116 231 210 / 37%), transparent 44%),
-    linear-gradient(118deg, #f8fffb 0%, #e3fff5 47%, #d7f8f4 100%);
-  box-shadow: 0 24px 60px rgb(34 117 109 / 10%);
+    radial-gradient(ellipse at 77% 13%, rgb(255 255 250 / 98%), transparent 27%),
+    radial-gradient(ellipse at 100% 83%, rgb(224 255 73 / 58%), transparent 45%),
+    linear-gradient(118deg, #fffde2 0%, #f5ff9b 46%, #ddff55 100%);
+  box-shadow: 0 24px 60px rgb(132 167 0 / 16%), 0 0 30px rgb(202 255 0 / 16%);
 }
 
 .ai-marketing-hero::before,
 .ai-marketing-hero::after {
   position: absolute;
   z-index: -1;
-  border: 1px solid rgb(69 190 177 / 20%);
+  border: 1px solid rgb(158 209 0 / 35%);
   border-radius: 50%;
   content: "";
   pointer-events: none;
@@ -61,9 +62,9 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #267c79;
+  color: #647d00;
   font-size: 10px;
-  font-weight: 800;
+  font-weight: 850;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -73,13 +74,13 @@
 .ai-marketing-preview-icon {
   width: 37px;
   height: 37px;
-  border: 1px solid rgb(255 255 255 / 84%);
+  border: 1px solid rgb(255 255 255 / 95%);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #f3fffc;
-  background: linear-gradient(145deg, #2bc1b4, #69dfc8);
-  box-shadow: 0 8px 18px rgb(35 156 146 / 23%), inset 0 0 9px rgb(255 255 255 / 42%);
+  color: #fffef0;
+  background: linear-gradient(145deg, #dfff55, #ffe16a);
+  box-shadow: 0 0 10px rgb(232 255 80 / 64%), 0 7px 18px rgb(118 151 0 / 18%), inset 0 0 9px rgb(255 255 255 / 78%);
 }
 
 .ai-marketing-eyebrow-icon svg {
@@ -89,39 +90,41 @@
 
 .ai-marketing-hero h1 {
   margin: 20px 0 14px;
-  color: #17494b;
+  color: #384900;
   font-family: var(--serif);
   font-size: clamp(42px, 5vw, 64px);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.06em;
   line-height: 0.99;
+  text-shadow: 0 2px 0 rgb(255 255 255 / 55%);
 }
 
 .ai-marketing-hero h1 em {
-  color: #159e9b;
-  font-weight: 500;
+  color: #789c31;
+  font-weight: 600;
+  text-shadow: 0 0 14px rgb(230 255 72 / 65%);
 }
 
 .ai-marketing-hero-copy > p {
   max-width: 460px;
   margin: 0;
-  color: #55797a;
+  color: #526526;
   font-size: 13px;
   line-height: 1.8;
 }
 
 .ai-marketing-promise {
   margin-top: 21px;
-  color: #397f7d;
+  color: #647d00;
   font-size: 9px;
   letter-spacing: 0.04em;
   text-transform: none;
 }
 
 .ai-marketing-promise span {
-  color: #36bdb1;
-  font-size: 17px;
-  text-shadow: 0 0 12px rgb(69 208 195 / 90%);
+  color: #e5aa00;
+  font-size: 18px;
+  text-shadow: 0 0 9px #fff5a8, 0 0 19px rgb(255 205 0 / 90%);
 }
 
 .ai-marketing-art {
@@ -137,21 +140,21 @@
   left: 50%;
   width: 244px;
   height: 244px;
-  border: 1px solid rgb(51 189 177 / 26%);
+  border: 1px solid rgb(255 255 255 / 95%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 255 255 / 91%) 0 28%, rgb(133 237 218 / 31%) 29% 56%, transparent 57%);
-  box-shadow: 0 0 55px rgb(80 215 198 / 30%);
+  background: radial-gradient(circle, rgb(255 255 240 / 100%) 0 27%, rgb(255 239 138 / 67%) 28% 42%, rgb(207 245 84 / 28%) 43% 59%, transparent 60%);
+  box-shadow: 0 0 30px rgb(255 246 153 / 78%), 0 0 58px rgb(179 255 0 / 48%);
   transform: translate(-50%, -50%);
 }
 
 .ai-energy-trail {
   position: absolute;
   z-index: 1;
-  border: 1px solid rgb(39 180 170 / 40%);
+  border: 2px solid rgb(190 224 66 / 78%);
   border-radius: 50%;
-  filter: drop-shadow(0 0 6px rgb(69 208 195 / 60%));
+  filter: drop-shadow(0 0 5px #efff9a) drop-shadow(0 0 13px rgb(165 220 0 / 64%));
   pointer-events: none;
-  animation: ai-trail-glow 4.5s ease-in-out infinite;
+  animation: ai-trail-glow 3.2s ease-in-out infinite;
 }
 
 .ai-energy-trail-one {
@@ -167,9 +170,10 @@
   left: 7%;
   width: 82%;
   height: 47%;
-  border-color: rgb(255 255 255 / 82%);
+  border-color: rgb(255 255 229 / 96%);
+  filter: drop-shadow(0 0 7px #fff9b0) drop-shadow(0 0 14px rgb(255 213 27 / 70%));
   transform: rotate(27deg);
-  animation-delay: -2s;
+  animation-delay: -1.6s;
 }
 
 .ai-brain-orb {
@@ -179,34 +183,34 @@
   left: 50%;
   width: 143px;
   height: 143px;
-  border: 1px solid rgb(255 255 255 / 88%);
+  border: 2px solid rgb(255 255 230 / 98%);
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #f3fffc;
+  color: #435c00;
   background:
-    radial-gradient(circle at 34% 26%, rgb(255 255 255 / 58%), transparent 31%),
-    linear-gradient(145deg, #2cc7b8, #128e98);
-  box-shadow: 0 0 0 10px rgb(255 255 255 / 34%), 0 0 45px rgb(36 193 180 / 57%), inset 0 0 22px rgb(255 255 255 / 30%);
+    radial-gradient(circle at 50% 42%, #fffef0 0 12%, rgb(255 251 177 / 94%) 34%, transparent 63%),
+    linear-gradient(145deg, #f0ff98, #d1f246 68%, #ffe478);
+  box-shadow: 0 0 0 10px rgb(255 255 255 / 58%), 0 0 24px #fff9a6, 0 0 46px rgb(181 225 0 / 65%), inset 0 0 28px rgb(255 255 255 / 82%);
   transform: translate(-50%, -50%);
-  animation: ai-brain-float 5s ease-in-out infinite;
+  animation: ai-brain-float 4s ease-in-out infinite;
 }
 
 .ai-brain-mark {
   width: 75px;
   height: 70px;
-  filter: drop-shadow(0 3px 6px rgb(16 103 104 / 18%));
+  filter: drop-shadow(0 2px 5px rgb(255 255 255 / 84%));
 }
 
 .ai-brain-label {
   margin-top: -1px;
-  color: #e8fffa;
+  color: #506700;
   font-size: 8px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0.16em;
-  text-shadow: 0 1px 5px rgb(15 99 100 / 24%);
+  text-shadow: 0 0 8px #fffbd0;
 }
 
 .ai-holo-panel {
@@ -214,13 +218,13 @@
   z-index: 3;
   min-height: 92px;
   padding: 14px 16px;
-  border: 1px solid rgb(255 255 255 / 84%);
+  border: 1px solid rgb(255 255 225 / 98%);
   border-radius: 14px;
   display: flex;
   flex-direction: column;
-  color: #205b5d;
-  background: linear-gradient(135deg, rgb(255 255 255 / 84%), rgb(220 255 247 / 67%));
-  box-shadow: 0 12px 30px rgb(27 129 123 / 14%), inset 0 0 22px rgb(255 255 255 / 72%);
+  color: #435600;
+  background: linear-gradient(135deg, rgb(255 255 244 / 90%), rgb(239 255 156 / 83%));
+  box-shadow: 0 0 14px rgb(255 255 255 / 78%), 0 12px 30px rgb(113 150 0 / 21%), inset 0 0 22px rgb(255 255 255 / 88%);
   backdrop-filter: blur(12px);
 }
 
@@ -229,7 +233,7 @@
   left: 1%;
   width: 182px;
   transform: rotate(-7deg);
-  animation: ai-panel-float 6s ease-in-out infinite;
+  animation: ai-panel-float 5s ease-in-out infinite;
 }
 
 .ai-holo-panel-caption {
@@ -238,22 +242,22 @@
   width: 176px;
   min-height: 104px;
   transform: rotate(6deg);
-  animation: ai-panel-float 6.5s ease-in-out -1.7s infinite;
+  animation: ai-panel-float 5.4s ease-in-out -1.7s infinite;
 }
 
 .ai-holo-panel-kicker {
-  color: #299c96;
+  color: #789900;
   font-size: 7px;
-  font-weight: 850;
+  font-weight: 900;
   letter-spacing: 0.15em;
 }
 
 .ai-holo-panel strong {
   margin-top: 7px;
-  color: #1d5b5e;
+  color: #465b00;
   font-family: var(--serif);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .ai-holo-panel-line {
@@ -262,8 +266,8 @@
   margin-top: 9px;
   border-radius: 99px;
   display: block;
-  background: linear-gradient(90deg, #37c4b8, rgb(127 228 209 / 24%));
-  box-shadow: 0 0 9px rgb(69 208 195 / 34%);
+  background: linear-gradient(90deg, #a9e500, #ffd522);
+  box-shadow: 0 0 9px rgb(227 255 0 / 86%);
 }
 
 .ai-holo-panel-line-short {
@@ -275,12 +279,12 @@
   align-self: flex-start;
   margin-top: 9px;
   padding: 4px 7px;
-  border: 1px solid rgb(68 190 177 / 20%);
+  border: 1px solid rgb(158 203 0 / 48%);
   border-radius: 99px;
-  color: #288781;
-  background: rgb(226 255 247 / 70%);
+  color: #607b00;
+  background: rgb(255 255 216 / 94%);
   font-size: 7px;
-  font-weight: 750;
+  font-weight: 850;
 }
 
 .ai-holo-panel-shimmer {
@@ -289,40 +293,68 @@
   bottom: 13px;
   width: 38px;
   height: 38px;
-  border: 1px solid rgb(56 196 183 / 36%);
+  border: 1px solid rgb(255 255 255 / 98%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 255 255 / 95%), rgb(102 223 205 / 34%));
-  box-shadow: 0 0 16px rgb(69 208 195 / 45%);
+  background: radial-gradient(circle, #fff 0 22%, #fff8a0 44%, #c8ff00 100%);
+  box-shadow: 0 0 14px #fff3a0, 0 0 25px rgb(194 255 0 / 88%);
+}
+
+.ai-crystal {
+  position: absolute;
+  z-index: 4;
+  width: 20px;
+  height: 29px;
+  border: 1px solid rgb(255 255 255 / 98%);
+  background: linear-gradient(145deg, #fff 4%, #fff6a6 42%, #c9ef54 100%);
+  clip-path: polygon(50% 0, 100% 32%, 76% 100%, 24% 100%, 0 32%);
+  filter: drop-shadow(0 0 7px #fff984) drop-shadow(0 0 13px rgb(187 235 0 / 70%));
+  animation: ai-crystal-float 4s ease-in-out infinite;
+}
+
+.ai-crystal-one {
+  top: 26%;
+  right: 11%;
+  transform: rotate(18deg);
+}
+
+.ai-crystal-two {
+  bottom: 22%;
+  left: 11%;
+  width: 14px;
+  height: 21px;
+  opacity: 0.95;
+  transform: rotate(-20deg);
+  animation-delay: -2s;
 }
 
 .ai-art-spark {
   position: absolute;
   z-index: 4;
-  color: #40cfc1;
-  text-shadow: 0 0 10px rgb(131 255 235 / 95%), 0 0 23px rgb(69 208 195 / 78%);
-  animation: ai-sparkle-float 3.8s ease-in-out infinite;
+  color: #ffd000;
+  text-shadow: 0 0 8px #fff, 0 0 18px #ffeb52, 0 0 31px rgb(197 255 0 / 96%);
+  animation: ai-sparkle-float 2.8s ease-in-out infinite;
 }
 
 .ai-art-spark-one {
   top: 24px;
   left: 13%;
-  font-size: 23px;
+  font-size: 25px;
 }
 
 .ai-art-spark-two {
   top: 76px;
   right: 4%;
   color: #fff;
-  font-size: 29px;
-  animation-delay: -1.3s;
+  font-size: 31px;
+  animation-delay: -1s;
 }
 
 .ai-art-spark-three {
   bottom: 59px;
   left: 19%;
-  color: #30bcb4;
-  font-size: 29px;
-  animation-delay: -2.1s;
+  color: #e5b500;
+  font-size: 30px;
+  animation-delay: -1.7s;
 }
 
 .ai-marketing-workspace {
@@ -340,13 +372,13 @@
   border: 1px solid var(--ai-line);
   border-radius: 22px;
   background: #fff;
-  box-shadow: 0 13px 30px rgb(30 117 111 / 7%);
+  box-shadow: 0 13px 30px rgb(101 127 0 / 9%), 0 0 24px rgb(221 255 0 / 9%);
 }
 
 .ai-marketing-form-card {
   background:
-    radial-gradient(circle at 100% 0, rgb(184 249 228 / 34%), transparent 34%),
-    #fff;
+    radial-gradient(circle at 100% 0, rgb(241 255 166 / 66%), transparent 34%),
+    #fffef5;
 }
 
 .ai-marketing-card-heading,
@@ -369,9 +401,9 @@
 }
 
 .ai-marketing-section-kicker {
-  color: #348e89;
+  color: #6d8d00;
   font-size: 9px;
-  font-weight: 800;
+  font-weight: 850;
   letter-spacing: 0.13em;
   line-height: 1.5;
   text-transform: uppercase;
@@ -380,16 +412,16 @@
 .ai-marketing-card-heading h2,
 .ai-marketing-preview-heading h2 {
   margin: 3px 0 0;
-  color: #1c5152;
+  color: #435600;
   font-family: var(--serif);
   font-size: 25px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.04em;
 }
 
 .ai-marketing-intro {
   margin: 14px 0 20px;
-  color: #668383;
+  color: #687637;
   font-size: 10px;
   line-height: 1.7;
 }
@@ -399,22 +431,22 @@
   display: flex;
   flex-direction: column;
   gap: 7px;
-  color: #426d6d;
+  color: #576b1b;
   font-size: 10px;
-  font-weight: 750;
+  font-weight: 800;
 }
 
 .ai-marketing-field > span {
-  color: #83a2a0;
+  color: #81904c;
   font-size: 9px;
-  font-weight: 500;
+  font-weight: 550;
 }
 
 .ai-marketing-field .required-mark {
   display: inline;
-  color: #138f8b;
+  color: #9cbe00;
   font-size: inherit;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .ai-marketing-field input,
@@ -423,9 +455,9 @@
   width: 100%;
   min-height: 41px;
   padding: 10px 12px;
-  border: 1px solid #d5ebe7;
+  border: 1px solid #dfe9ae;
   border-radius: 10px;
-  color: #204e50;
+  color: #435600;
   background: #fff;
   font-size: 10px;
   font-weight: 450;
@@ -439,14 +471,15 @@
 
 .ai-marketing-field input::placeholder,
 .ai-marketing-field textarea::placeholder {
-  color: #9ab2af;
+  color: #9ba77a;
 }
 
 .ai-marketing-field input:focus,
 .ai-marketing-field select:focus,
 .ai-marketing-field textarea:focus {
-  border-color: #42beb2;
-  outline: 3px solid rgb(69 208 195 / 20%);
+  border-color: #a9d500;
+  outline: 3px solid rgb(204 255 0 / 30%);
+  box-shadow: 0 0 12px rgb(204 255 0 / 20%);
 }
 
 .ai-marketing-field-row {
@@ -466,8 +499,8 @@
 .ai-marketing-products-note {
   padding: 9px 11px;
   border-radius: 9px;
-  color: #477a75;
-  background: #e9fff7;
+  color: #657922;
+  background: #f5ffd2;
 }
 
 .ai-marketing-actions {
@@ -489,14 +522,14 @@
   cursor: pointer;
   font: inherit;
   font-size: 10px;
-  font-weight: 750;
-  transition: transform 160ms ease, filter 160ms ease;
+  font-weight: 850;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
 }
 
 .ai-marketing-button:hover:not(:disabled),
 .ai-marketing-copy-button:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.04);
+  transform: translateY(-2px);
+  filter: brightness(1.05);
 }
 
 .ai-marketing-button:disabled {
@@ -506,33 +539,33 @@
 
 .ai-marketing-button-primary {
   min-width: 190px;
-  color: #f4fffc;
-  background: linear-gradient(110deg, #149e99, #42cbbd);
-  box-shadow: 0 9px 20px rgb(26 161 152 / 23%);
+  color: #374900;
+  background: linear-gradient(110deg, #e1ff5b, #ffe16a);
+  box-shadow: 0 0 15px rgb(213 255 0 / 40%), 0 9px 20px rgb(124 154 0 / 16%);
 }
 
 .ai-marketing-button-primary span {
-  color: #cffff5;
-  font-size: 14px;
-  text-shadow: 0 0 9px rgb(197 255 241 / 83%);
+  color: #fff;
+  font-size: 15px;
+  text-shadow: 0 0 7px #d5ef00, 0 0 13px #d5ef00;
 }
 
 .ai-marketing-button-quiet {
-  color: #347b79;
-  background: #e8faf5;
+  color: #657d00;
+  background: #f3facf;
 }
 
 .ai-marketing-footnote {
   margin: 13px 0 0;
-  color: #829c99;
+  color: #859153;
   font-size: 8px;
   line-height: 1.5;
 }
 
 .ai-marketing-preview {
   background:
-    radial-gradient(circle at 100% 0, rgb(190 248 231 / 44%), transparent 37%),
-    #fff;
+    radial-gradient(circle at 100% 0, rgb(236 255 167 / 66%), transparent 37%),
+    #fffef7;
 }
 
 .ai-marketing-preview-icon {
@@ -545,29 +578,29 @@
   min-height: 300px;
   margin-top: 20px;
   padding: 25px;
-  border: 1px dashed #b9e3da;
+  border: 1px dashed #cfe178;
   border-radius: 17px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--ai-muted);
-  background: rgb(244 255 251 / 72%);
+  color: var(--ai-body);
+  background: rgb(255 255 240 / 87%);
   text-align: center;
 }
 
 .ai-marketing-preview-state h3 {
   margin: 14px 0 6px;
-  color: #24595a;
+  color: #4a5d00;
   font-family: var(--serif);
   font-size: 23px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .ai-marketing-preview-state p {
   max-width: 290px;
   margin: 0;
-  color: #718e8d;
+  color: #74813b;
   font-size: 10px;
   line-height: 1.65;
 }
@@ -575,13 +608,13 @@
 .ai-marketing-empty-mark {
   width: 57px;
   height: 57px;
-  border: 1px solid rgb(255 255 255 / 90%);
+  border: 1px solid rgb(255 255 255 / 98%);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: #f3fffc;
-  background: linear-gradient(145deg, #24b8ae, #67ddc7);
-  box-shadow: 0 0 24px rgb(69 208 195 / 38%);
+  color: #405800;
+  background: radial-gradient(circle, #fffef0 0 24%, #fff27a 50%, #beff00 100%);
+  box-shadow: 0 0 15px #fff9a4, 0 0 28px rgb(197 255 0 / 70%);
 }
 
 .ai-marketing-empty-mark svg {
@@ -596,17 +629,18 @@
 .ai-marketing-draft-note {
   margin: 0 0 16px;
   padding: 11px 12px;
-  border: 1px solid #ccebe1;
+  border: 1px solid #dbe995;
   border-radius: 10px;
-  color: #38746f;
-  background: #effff9;
+  color: #657629;
+  background: #f8ffd9;
   font-size: 9px;
   line-height: 1.55;
 }
 
 .ai-marketing-draft-note span {
   margin-right: 6px;
-  color: #22aaa1;
+  color: #d0a900;
+  text-shadow: 0 0 8px #fff2a1;
 }
 
 .ai-marketing-drafts .ai-marketing-field {
@@ -621,14 +655,14 @@
   min-height: 31px;
   margin: 0 0 16px;
   padding: 0 11px;
-  color: #337c78;
-  background: #e7faf4;
+  color: #5a7200;
+  background: #f1f8c9;
   font-size: 9px;
 }
 
 .ai-marketing-copy-notice {
   margin: 2px 0 0;
-  color: #347b79;
+  color: #5e7500;
   font-size: 9px;
 }
 
@@ -658,30 +692,36 @@
   width: 29px;
   height: 29px;
   margin-bottom: 14px;
-  border: 3px solid #d6f1e9;
-  border-top-color: #159e9b;
+  border: 3px solid #edf4c6;
+  border-top-color: #a2d000;
   border-radius: 50%;
+  box-shadow: 0 0 12px rgb(216 255 0 / 42%);
   animation: ai-marketing-spin 800ms linear infinite;
 }
 
 @keyframes ai-sparkle-float {
-  0%, 100% { transform: translateY(0) scale(0.94); opacity: 0.72; }
-  50% { transform: translateY(-9px) scale(1.08); opacity: 1; }
+  0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.82; }
+  50% { transform: translateY(-12px) scale(1.16); opacity: 1; }
 }
 
 @keyframes ai-panel-float {
   0%, 100% { translate: 0 0; }
-  50% { translate: 0 -7px; }
+  50% { translate: 0 -9px; }
 }
 
 @keyframes ai-brain-float {
   0%, 100% { translate: 0 0; }
-  50% { translate: 0 -6px; }
+  50% { translate: 0 -8px; }
 }
 
 @keyframes ai-trail-glow {
-  0%, 100% { opacity: 0.56; }
+  0%, 100% { opacity: 0.62; }
   50% { opacity: 1; }
+}
+
+@keyframes ai-crystal-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
 }
 
 @keyframes ai-marketing-spin {
@@ -769,6 +809,7 @@
   .ai-brain-orb,
   .ai-holo-panel,
   .ai-energy-trail,
+  .ai-crystal,
   .ai-marketing-loader {
     animation: none;
   }

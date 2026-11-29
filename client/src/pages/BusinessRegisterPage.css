@@ -1,0 +1,459 @@
+.register-page {
+  --owner-purple: #7040bd;
+  --owner-purple-deep: #482582;
+  --owner-lavender: #f0e8ff;
+  --owner-line: #e6dbf6;
+  --owner-ink: #322544;
+  background: radial-gradient(ellipse at 9% 43%, rgb(183 146 245 / 12%), transparent 39%);
+}
+
+.register-page .register-intro .eyebrow,
+.register-page .form-step {
+  color: var(--owner-purple);
+}
+
+.register-page .register-intro h1,
+.register-page .form-card-heading h2 {
+  color: var(--owner-ink);
+}
+
+.register-page .register-intro h1 em {
+  color: #8857d2;
+  text-shadow: 0 0 24px rgb(191 157 255 / 55%);
+}
+
+.register-page .register-intro > p {
+  color: #6d627c;
+}
+
+.register-page .back-link:hover {
+  color: var(--owner-purple);
+}
+
+.register-page .register-aside {
+  border-color: var(--owner-line);
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 8px 24px rgb(86 53 131 / 7%);
+}
+
+.register-page .register-aside-icon {
+  color: #fff;
+  background: linear-gradient(145deg, #aa82ee, #7242c3);
+  box-shadow: 0 0 18px rgb(159 115 232 / 45%);
+}
+
+.register-page .register-aside strong {
+  color: var(--owner-purple-deep);
+}
+
+.register-page .form-card {
+  border-color: var(--owner-line);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgb(234 220 255 / 45%), transparent 34%),
+    #fff;
+  box-shadow: 0 22px 60px rgb(72 37 130 / 10%), 0 0 28px rgb(175 143 231 / 10%);
+}
+
+.register-page .form-card-heading h2 {
+  font-size: 30px;
+}
+
+.register-page .form-card-heading p {
+  color: #766b84;
+}
+
+.register-page .form-field > span {
+  color: #514561;
+}
+
+.register-page .form-field b {
+  color: #8959d0;
+}
+
+.register-page .form-field input,
+.register-page .form-field select,
+.register-page .form-field textarea {
+  border-color: #e5deed;
+  border-radius: 10px;
+}
+
+.register-page .form-field input:focus,
+.register-page .form-field select:focus,
+.register-page .form-field textarea:focus {
+  border-color: #a17bdc;
+  box-shadow: 0 0 0 3px rgb(137 89 208 / 13%), 0 0 16px rgb(172 133 232 / 15%);
+}
+
+.register-page .submit-button {
+  color: #fff;
+  background: linear-gradient(105deg, #7950c3, #a26fe7);
+  box-shadow: 0 9px 22px rgb(106 61 174 / 26%), 0 0 20px rgb(179 143 241 / 24%);
+}
+
+.register-page .submit-button:hover:not(:disabled) {
+  background: linear-gradient(105deg, #6840b0, #925bd9);
+  box-shadow: 0 12px 25px rgb(106 61 174 / 32%), 0 0 23px rgb(179 143 241 / 34%);
+}
+
+.register-page .form-footnote {
+  color: #81768d;
+}
+
+.owner-market-art {
+  position: relative;
+  isolation: isolate;
+  width: min(390px, 100%);
+  height: 224px;
+  margin: 3px 0 -4px;
+}
+
+.owner-market-glow {
+  position: absolute;
+  top: 50%;
+  left: 51%;
+  z-index: -1;
+  width: 240px;
+  height: 175px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgb(177 143 246 / 47%), rgb(207 184 255 / 19%) 48%, transparent 72%);
+  filter: blur(7px);
+  transform: translate(-50%, -50%);
+}
+
+.owner-market-orbit {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 196px;
+  height: 196px;
+  border: 1px solid rgb(158 121 220 / 30%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 17px rgb(183 151 235 / 8%), 0 0 36px rgb(153 115 220 / 19%);
+  transform: translateX(-50%);
+}
+
+.owner-market-orbit::before,
+.owner-market-orbit::after {
+  position: absolute;
+  inset: 14px;
+  border: 1px dashed rgb(161 126 222 / 36%);
+  border-radius: 50%;
+  content: "";
+}
+
+.owner-market-orbit::after {
+  inset: 31px;
+  border-style: solid;
+  border-color: rgb(255 255 255 / 78%);
+}
+
+.owner-market-stall {
+  position: absolute;
+  bottom: 21px;
+  left: 50%;
+  width: 192px;
+  height: 151px;
+  filter: drop-shadow(0 13px 15px rgb(72 37 130 / 19%));
+  transform: translateX(-50%);
+}
+
+.owner-market-sign {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 3;
+  width: 48px;
+  height: 43px;
+  border: 1px solid rgb(255 255 255 / 93%);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: #7646c0;
+  background: linear-gradient(145deg, #fff, #eee4ff);
+  box-shadow: 0 0 19px rgb(186 155 245 / 58%), 0 6px 12px rgb(73 43 118 / 15%);
+  transform: translateX(-50%);
+}
+
+.owner-market-sign svg,
+.owner-market-float-cart svg {
+  width: 25px;
+  height: 25px;
+}
+
+.owner-market-awning {
+  position: absolute;
+  top: 43px;
+  left: 3px;
+  z-index: 2;
+  width: 186px;
+  height: 37px;
+  border: 1px solid rgb(255 255 255 / 88%);
+  border-radius: 12px 12px 7px 7px;
+  background: repeating-linear-gradient(90deg, #7849c2 0 23px, #f8f2ff 23px 46px);
+  box-shadow: 0 4px 11px rgb(70 37 117 / 19%), inset 0 3px 8px rgb(255 255 255 / 28%);
+  clip-path: polygon(0 0, 100% 0, 97% 74%, 91% 100%, 83% 75%, 75% 100%, 66% 75%, 58% 100%, 50% 75%, 42% 100%, 33% 75%, 25% 100%, 16% 75%, 8% 100%, 3% 75%);
+}
+
+.owner-market-window {
+  position: absolute;
+  top: 72px;
+  left: 17px;
+  width: 158px;
+  height: 57px;
+  border: 1px solid #d6c6ee;
+  border-radius: 8px 8px 3px 3px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fff, #f2eaff);
+  box-shadow: inset 0 5px 15px rgb(130 93 183 / 9%);
+}
+
+.owner-market-product {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  border: 1px solid rgb(255 255 255 / 85%);
+  border-radius: 6px 6px 3px 3px;
+  display: block;
+  box-shadow: 0 3px 8px rgb(75 49 110 / 16%);
+}
+
+.owner-market-product-one {
+  height: 24px;
+  background: linear-gradient(145deg, #e6cfff, #9867db);
+}
+
+.owner-market-product-two {
+  height: 31px;
+  background: linear-gradient(145deg, #fff1c8, #e7ae65);
+}
+
+.owner-market-product-three {
+  height: 21px;
+  background: linear-gradient(145deg, #f7d7f0, #c17cc9);
+}
+
+.owner-market-product-four {
+  height: 28px;
+  background: linear-gradient(145deg, #d8d1ff, #8272d5);
+}
+
+.owner-market-shelf {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  left: 7px;
+  height: 4px;
+  border-radius: 4px;
+  background: #d3c0eb;
+}
+
+.owner-market-counter {
+  position: absolute;
+  top: 126px;
+  left: 6px;
+  width: 180px;
+  height: 20px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 4px 4px 10px 10px;
+  background: linear-gradient(100deg, #8152c7, #a57ce0 52%, #7140b9);
+  box-shadow: 0 8px 15px rgb(71 38 116 / 21%), inset 0 3px 7px rgb(255 255 255 / 24%);
+}
+
+.owner-market-float {
+  position: absolute;
+  z-index: 4;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 12px;
+  color: #7657a1;
+  background: rgb(255 255 255 / 87%);
+  box-shadow: 0 8px 22px rgb(91 59 141 / 14%), 0 0 18px rgb(185 155 242 / 25%);
+  backdrop-filter: blur(9px);
+}
+
+.owner-market-float-left {
+  top: 101px;
+  left: 0;
+  width: 124px;
+  height: 65px;
+  padding: 11px 10px;
+  transform: rotate(-7deg);
+  animation: owner-market-drift 4.8s ease-in-out infinite;
+}
+
+.owner-market-float-left > span {
+  display: block;
+  color: #a081ce;
+  font-size: 6px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+}
+
+.owner-market-float-left strong {
+  display: block;
+  margin-top: 4px;
+  color: #4c326b;
+  font-family: var(--serif);
+  font-size: 11px;
+}
+
+.owner-market-float-left i {
+  width: 17px;
+  height: 4px;
+  margin: 7px 3px 0 0;
+  border-radius: 5px;
+  display: inline-block;
+  background: linear-gradient(90deg, #b993ed, #e8d7ff);
+}
+
+.owner-market-float-left i:nth-of-type(2) {
+  background: linear-gradient(90deg, #f0bd7d, #ffe9c6);
+}
+
+.owner-market-float-left i:nth-of-type(3) {
+  background: linear-gradient(90deg, #c889d5, #f2d4f4);
+}
+
+.owner-market-float-right {
+  top: 56px;
+  right: 0;
+  width: 87px;
+  min-height: 84px;
+  padding: 10px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #8a67bb;
+  font-size: 6px;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  transform: rotate(7deg);
+  animation: owner-market-drift 5.2s ease-in-out -1.5s infinite;
+}
+
+.owner-market-float-cart {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(145deg, #a57ae8, #7548c2);
+  box-shadow: 0 0 16px rgb(156 116 225 / 54%);
+}
+
+.owner-market-spark {
+  position: absolute;
+  z-index: 5;
+  color: #9c6bda;
+  text-shadow: 0 0 7px #fff, 0 0 17px rgb(175 132 241 / 85%);
+  animation: owner-market-sparkle 3s ease-in-out infinite;
+}
+
+.owner-market-spark-one {
+  top: 26px;
+  left: 15%;
+  font-size: 22px;
+}
+
+.owner-market-spark-two {
+  top: 15px;
+  right: 18%;
+  color: #c18adb;
+  font-size: 26px;
+  animation-delay: -1.2s;
+}
+
+.owner-market-spark-three {
+  right: 16%;
+  bottom: 29px;
+  color: #c397ee;
+  font-size: 24px;
+  animation-delay: -2s;
+}
+
+.owner-market-caption {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  color: #9c8aac;
+  font-size: 7px;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+@keyframes owner-market-drift {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@keyframes owner-market-sparkle {
+  0%, 100% { opacity: 0.7; scale: 0.9; }
+  50% { opacity: 1; scale: 1.15; }
+}
+
+@media (max-width: 700px) {
+  .register-page {
+    background: radial-gradient(ellipse at 50% 28%, rgb(183 146 245 / 12%), transparent 42%);
+  }
+
+  .owner-market-art {
+    width: min(350px, calc(100vw - 48px));
+    height: 210px;
+    margin-top: 6px;
+  }
+
+  .owner-market-float-left {
+    left: 1%;
+  }
+
+  .owner-market-float-right {
+    right: 1%;
+  }
+
+  .register-page .form-card {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+
+  .register-page .form-card-heading h2 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .owner-market-art {
+    height: 194px;
+  }
+
+  .owner-market-stall {
+    scale: 0.88;
+  }
+
+  .owner-market-float-left {
+    left: -5px;
+    scale: 0.9;
+    transform-origin: left center;
+  }
+
+  .owner-market-float-right {
+    right: -5px;
+    scale: 0.9;
+    transform-origin: right center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner-market-float,
+  .owner-market-spark {
+    animation: none;
+  }
+}

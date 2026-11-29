@@ -26,7 +26,7 @@ function BrainMark() {
     <svg className="ai-brain-mark" viewBox="0 0 120 112" fill="none" aria-hidden="true">
       <path d="M60 23c-7-10-22-9-26 2-12-2-19 12-12 21-10 8-6 24 6 27-1 12 13 18 23 10 3 8 9 10 15 7V23Z" fill="currentColor" />
       <path d="M60 23c7-10 22-9 26 2 12-2 19 12 12 21 10 8 6 24-6 27 1 12-13 18-23 10-3 8-9 10-15 7V23Z" fill="currentColor" />
-      <path d="M60 23v67M38 31c9 1 13 9 9 17M28 50c10-3 17 3 15 12m6 5c-7 4-8 11-3 17m36-53c-9 1-13 9-9 17m19 1c-10-3-17 3-15 12m-6 5c7 4 8 11 3 17" stroke="#55CFC1" strokeWidth="3" strokeLinecap="round" />
+      <path d="M60 23v67M38 31c9 1 13 9 9 17M28 50c10-3 17 3 15 12m6 5c-7 4-8 11-3 17m36-53c-9 1-13 9-9 17m19 1c-10-3-17 3-15 12m-6 5c7 4 8 11 3 17" stroke="#FFF8BE" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
@@ -157,6 +157,8 @@ export default function AIMarketingPage({ productId, businessId }) {
           <div className="ai-art-halo" />
           <span className="ai-energy-trail ai-energy-trail-one" />
           <span className="ai-energy-trail ai-energy-trail-two" />
+          <span className="ai-crystal ai-crystal-one" />
+          <span className="ai-crystal ai-crystal-two" />
           <span className="ai-art-spark ai-art-spark-one">✦</span>
           <span className="ai-art-spark ai-art-spark-two">✧</span>
           <span className="ai-art-spark ai-art-spark-three">•</span>
