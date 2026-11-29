@@ -4,6 +4,7 @@ const businessRoutes = require('./routes/business.routes');
 const { businessProductsRouter, productsRouter } = require('./routes/product.routes');
 const aiMarketingRoutes = require('./routes/aiMarketing.routes');
 const groupBuyRoutes = require('./routes/groupBuy.routes');
+const discoveryRoutes = require('./routes/discovery.routes');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -21,6 +22,7 @@ app.use('/api/businesses', businessRoutes);
 app.use('/api/products', productsRouter);
 app.use('/api/ai', aiMarketingRoutes);
 app.use('/api/group-buys', groupBuyRoutes);
+app.use('/api/discovery', discoveryRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
