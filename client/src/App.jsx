@@ -47,6 +47,7 @@ function App() {
             <NavLink end to="/">
               Businesses
             </NavLink>
+            <NavLink to="/discovery">Discover</NavLink>
             <NavLink className="nav-business-owner" to="/register">
               For business owners
             </NavLink>
