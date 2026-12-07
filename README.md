@@ -43,3 +43,4 @@ npm run dev
 Vite proxies `/api` requests to `http://localhost:5000`. Create a production build with `npm run build`.
 
 See [API & Component Contracts](docs/API_CONTRACTS.md), [Shared Data Models](docs/DATA_MODELS.md), and [File Ownership & Team Boundaries](docs/FILE_OWNERSHIP.md) for module details.
+test line 
