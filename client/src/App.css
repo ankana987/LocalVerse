@@ -1861,6 +1861,13 @@
     #f7f4ff;
 }
 
+.app-shell.register-theme {
+  background:
+    radial-gradient(ellipse at 9% 12%, rgb(52 168 107 / 12%), transparent 29rem),
+    radial-gradient(ellipse at 92% 70%, rgb(245 198 76 / 10%), transparent 32rem),
+    #f5f8f2;
+}
+
 .site-header {
   border-color: rgb(196 181 253 / 45%);
   background: rgb(247 244 255 / 84%);
@@ -1885,6 +1892,26 @@
 .main-nav a.active,
 .footer-brand:hover {
   color: #6d28d9;
+}
+
+.main-nav .nav-storefront:hover,
+.main-nav .nav-storefront.active {
+  color: #6d28d9;
+}
+
+.main-nav .nav-discovery:hover,
+.main-nav .nav-discovery.active {
+  color: #38a6d9;
+}
+
+.main-nav .nav-ai-marketing:hover,
+.main-nav .nav-ai-marketing.active {
+  color: #c28a12;
+}
+
+.main-nav .nav-business-owner:hover,
+.main-nav .nav-business-owner.active {
+  color: #087653;
 }
 
 .button {
@@ -2396,7 +2423,7 @@
   width: 260px;
   height: 260px;
   border-radius: 50%;
-  background: rgb(196 181 253 / 23%);
+  background: rgb(52 168 107 / 20%);
   content: '';
   filter: blur(70px);
 }

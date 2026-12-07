@@ -31,6 +31,8 @@ function App() {
   const { user, loading, isAuthenticated, logout } = useAuth()
   const location = useLocation()
   const navigate = useNavigate()
+  const isRegisterRoute =
+    location.pathname === '/register-business' || location.pathname === '/register'
 
   if (loading) {
     return (
@@ -61,7 +63,7 @@ function App() {
   }
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${isRegisterRoute ? ' register-theme' : ''}`}>
       <header className="site-header">
         <div className="header-inner">
           <NavLink className="brand" to="/island" aria-label="LocalVerse 3D World">
@@ -82,12 +84,12 @@ function App() {
             <NavLink className="nav-business-owner" to="/register-business">
               Register Shop
             </NavLink>
-            <NavLink to="/storefront">Storefront</NavLink>
-            <NavLink to="/discovery">Nearby Discovery</NavLink>
+            <NavLink className="nav-storefront" to="/storefront">Storefront</NavLink>
+            <NavLink className="nav-discovery" to="/discovery">Nearby Discovery</NavLink>
             <NavLink className="nav-group-buying" to="/group-buying">
               Group Buying
             </NavLink>
-            <NavLink to="/ai-marketing">AI Marketing</NavLink>
+            <NavLink className="nav-ai-marketing" to="/ai-marketing">AI Marketing</NavLink>
           </nav>
 
           <div className="header-user-controls">
