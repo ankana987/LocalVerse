@@ -1,10 +1,12 @@
 const API_BASE_URL = '/api'
 
 async function request(path, options = {}) {
+  const token = localStorage.getItem('token')
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
     headers: {
       ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
   })
@@ -19,7 +21,10 @@ async function request(path, options = {}) {
   }
 
   if (!response.ok || payload.success === false) {
-    const error = new Error(payload.message || `Request failed (${response.status})`)
+    const firstFieldError = Array.isArray(payload.errors)
+      ? payload.errors.map((item) => item.message).filter(Boolean).join(' ')
+      : ''
+    const error = new Error(firstFieldError || payload.message || `Request failed (${response.status})`)
     error.status = response.status
     error.details = payload.errors || null
     throw error
@@ -34,6 +39,18 @@ function post(path, data) {
 
 function put(path, data) {
   return request(path, { method: 'PUT', body: JSON.stringify(data) })
+}
+
+export function loginUser(credentials) {
+  return post('/auth/login', credentials)
+}
+
+export function registerUser(data) {
+  return post('/auth/register', data)
+}
+
+export function getCurrentUser() {
+  return request('/auth/me')
 }
 
 export function createBusiness(data) {

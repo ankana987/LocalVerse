@@ -1861,6 +1861,13 @@
     #f7f4ff;
 }
 
+.app-shell.register-theme {
+  background:
+    radial-gradient(ellipse at 9% 12%, rgb(52 168 107 / 12%), transparent 29rem),
+    radial-gradient(ellipse at 92% 70%, rgb(245 198 76 / 10%), transparent 32rem),
+    #f5f8f2;
+}
+
 .site-header {
   border-color: rgb(196 181 253 / 45%);
   background: rgb(247 244 255 / 84%);
@@ -1885,6 +1892,26 @@
 .main-nav a.active,
 .footer-brand:hover {
   color: #6d28d9;
+}
+
+.main-nav .nav-storefront:hover,
+.main-nav .nav-storefront.active {
+  color: #6d28d9;
+}
+
+.main-nav .nav-discovery:hover,
+.main-nav .nav-discovery.active {
+  color: #38a6d9;
+}
+
+.main-nav .nav-ai-marketing:hover,
+.main-nav .nav-ai-marketing.active {
+  color: #c28a12;
+}
+
+.main-nav .nav-business-owner:hover,
+.main-nav .nav-business-owner.active {
+  color: #087653;
 }
 
 .button {
@@ -2396,7 +2423,7 @@
   width: 260px;
   height: 260px;
   border-radius: 50%;
-  background: rgb(196 181 253 / 23%);
+  background: rgb(52 168 107 / 20%);
   content: '';
   filter: blur(70px);
 }
@@ -2694,5 +2721,44 @@
       radial-gradient(circle at 72% 25%, rgb(233 221 255 / 68%) 0 11%, transparent 11.5%),
       radial-gradient(ellipse at 23% 82%, rgb(139 92 246 / 70%), transparent 50%),
       linear-gradient(145deg, #2e1065, #6d28d9 68%, #a78bfa);
+  }
+}
+
+.header-user-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--pale-green);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.user-pill-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #10b981;
+}
+
+.logout-button {
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+@media (max-width: 1080px) {
+  .main-nav {
+    gap: 18px;
   }
 }

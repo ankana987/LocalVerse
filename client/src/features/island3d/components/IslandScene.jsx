@@ -85,7 +85,7 @@ export function IslandScene({
   const nearLocation = locations.find((loc) => loc.id === nearLocationId) || null;
 
   return (
-    <div className="relative h-[calc(100vh-57px)] w-full overflow-hidden bg-slate-950 select-none">
+    <div className="relative h-[calc(100vh-78px)] min-h-[540px] w-full overflow-hidden bg-slate-950 select-none">
       <Canvas
         shadows
         dpr={[1, 2]}
@@ -152,6 +152,7 @@ export function IslandScene({
           keysRef={keysRef}
           locations={locations}
           onNearLocationChange={setNearLocationId}
+          onEnterLocation={handleSelect}
           onNearBoatChange={setNearBoat}
         />
 
@@ -169,7 +170,7 @@ export function IslandScene({
           <span className="font-medium text-white">Scroll</span> Zoom
         </p>
         <p className="mt-0.5 text-[11px] text-slate-400">
-          <span className="font-medium text-slate-200">E</span> Explore Destination &bull;{' '}
+          <span className="font-medium text-slate-200">Walk in / Click / E</span> Enter Shop Portal &bull;{' '}
           <span className="font-medium text-slate-200">F</span> Board / Exit Boat
         </p>
       </div>

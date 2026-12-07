@@ -79,7 +79,7 @@ function StorefrontPage() {
           <span className="eyebrow">Storefront unavailable</span>
           <h1>We couldn’t find this business.</h1>
           <p>{error || 'It may have moved or been removed.'}</p>
-          <Link className="button button-primary" to="/">Back to businesses</Link>
+          <Link className="button button-primary" to="/storefront">Back to storefronts</Link>
         </div>
       </main>
     )
@@ -87,9 +87,14 @@ function StorefrontPage() {
 
   return (
     <main className="page-main storefront-page">
-      <Link className="back-link storefront-back" to="/">
-        <span aria-hidden="true">←</span> All businesses
-      </Link>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', marginBottom: '8px' }}>
+        <Link className="back-link storefront-back" to="/island">
+          <span aria-hidden="true">←</span> Back to 3D World
+        </Link>
+        <Link className="back-link storefront-back" to="/storefront">
+          <span aria-hidden="true">←</span> All storefronts
+        </Link>
+      </div>
 
       <section className="storefront-hero">
         <div className="storefront-art" aria-hidden="true">
@@ -109,9 +114,14 @@ function StorefrontPage() {
             {business.address && <span><b aria-hidden="true">⌂</b> {business.address}</span>}
             {business.contact && <span><b aria-hidden="true">↗</b> {business.contact}</span>}
           </div>
-          <button className="button button-outline edit-business-button" onClick={openEditor} type="button">
-            <span aria-hidden="true">✎</span> Edit business
-          </button>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+            <button className="button button-outline edit-business-button" onClick={openEditor} type="button">
+              <span aria-hidden="true">✎</span> Edit business
+            </button>
+            <Link className="button button-primary" to={`/ai-marketing?businessId=${business._id}`}>
+              <span aria-hidden="true">✦</span> AI Marketing Copy
+            </Link>
+          </div>
         </div>
       </section>
 

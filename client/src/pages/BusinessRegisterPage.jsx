@@ -53,8 +53,8 @@ function BusinessRegisterPage() {
   return (
     <main className="page-main register-page">
       <div className="register-intro">
-        <Link className="back-link" to="/">
-          <span aria-hidden="true">←</span> Back to the directory
+        <Link className="back-link" to="/island">
+          <span aria-hidden="true">←</span> Back to 3D World
         </Link>
         <span className="eyebrow">For the people behind the places</span>
         <h1>Let your neighbors <em>find you.</em></h1>
@@ -68,6 +68,9 @@ function BusinessRegisterPage() {
           <span className="owner-market-spark owner-market-spark-one">✦</span>
           <span className="owner-market-spark owner-market-spark-two">✧</span>
           <span className="owner-market-spark owner-market-spark-three">•</span>
+          <span className="owner-market-particle owner-market-particle-one" />
+          <span className="owner-market-particle owner-market-particle-two" />
+          <span className="owner-market-particle owner-market-particle-three" />
           <div className="owner-market-float owner-market-float-left">
             <span>LOCAL FINDS</span>
             <strong>Made nearby</strong>
@@ -78,10 +81,9 @@ function BusinessRegisterPage() {
           <div className="owner-market-float owner-market-float-right">
             <span className="owner-market-float-cart">
               <svg viewBox="0 0 32 32" fill="none">
-                <path d="M5 6h2.5l2.2 12.5h12.7L25 10H9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M11 13h11m-10.5 3h9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <circle cx="12" cy="23" r="1.7" fill="currentColor" />
-                <circle cx="22" cy="23" r="1.7" fill="currentColor" />
+                <path d="M5 12h22l-2-7H7l-2 7Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                <path d="M7 12v14h18V12M13 26v-8h6v8" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                <path d="M5 12a3.5 3.5 0 0 0 7 0 3.5 3.5 0 0 0 7 0 3.5 3.5 0 0 0 7 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
               </svg>
             </span>
             <span>YOUR SHOP</span>
@@ -89,10 +91,9 @@ function BusinessRegisterPage() {
           <div className="owner-market-stall">
             <div className="owner-market-sign">
               <svg viewBox="0 0 32 32" fill="none">
-                <path d="M5 6h2.5l2.2 12.5h12.7L25 10H9" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M11 13h11m-10.5 3h9.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <circle cx="12" cy="23" r="1.7" fill="currentColor" />
-                <circle cx="22" cy="23" r="1.7" fill="currentColor" />
+                <path d="M5 12h22l-2-7H7l-2 7Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                <path d="M7 12v14h18V12M13 26v-8h6v8" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                <path d="M5 12a3.5 3.5 0 0 0 7 0 3.5 3.5 0 0 0 7 0 3.5 3.5 0 0 0 7 0" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
               </svg>
             </div>
             <div className="owner-market-awning" />

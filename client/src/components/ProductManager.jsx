@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   addProduct,
   deleteProduct,
@@ -274,6 +275,12 @@ function ProductManager({ businessId }) {
                     >
                       {product.availability ? 'Mark unavailable' : 'Mark available'}
                     </button>
+                    <Link
+                      className="text-button"
+                      to={`/ai-marketing?productId=${product._id}&businessId=${businessId}`}
+                    >
+                      AI Copy ✦
+                    </Link>
                     <div className="product-icon-actions">
                       <button
                         aria-label={`Edit ${product.name}`}

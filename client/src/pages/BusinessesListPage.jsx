@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getBusinesses } from '../services/api.js'
+import { useAuth } from '../context/AuthContext.jsx'
+import { getBusinesses, getProducts } from '../services/api.js'
 
-function BusinessCard({ business, index }) {
+function BusinessCard({ business, index, isOwner }) {
   const initials = business.name
     .split(/\s+/)
     .slice(0, 2)
@@ -19,7 +20,7 @@ function BusinessCard({ business, index }) {
       <div className="business-card-top">
         <span className="business-avatar">{initials || 'LV'}</span>
         <span className="card-arrow" aria-hidden="true">
-          ↗
+          {isOwner ? 'Your shop ↗' : '↗'}
         </span>
       </div>
       <span className="category-label">{business.category}</span>
@@ -38,7 +39,9 @@ function BusinessCard({ business, index }) {
 }
 
 function BusinessesListPage() {
+  const { user } = useAuth()
   const [businesses, setBusinesses] = useState([])
+  const [products, setProducts] = useState([])
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -46,9 +49,12 @@ function BusinessesListPage() {
 
   useEffect(() => {
     let active = true
-    getBusinesses()
-      .then((results) => {
-        if (active) setBusinesses(results)
+    Promise.all([getBusinesses(), getProducts().catch(() => [])])
+      .then(([businessResults, productResults]) => {
+        if (active) {
+          setBusinesses(businessResults)
+          setProducts(Array.isArray(productResults) ? productResults : [])
+        }
       })
       .catch((requestError) => {
         if (active) setError(requestError.message || 'Businesses could not be loaded.')
@@ -82,20 +88,24 @@ function BusinessesListPage() {
     <main className="page-main">
       <section className="directory-hero">
         <div className="directory-hero-copy">
+          <Link className="back-link" to="/island">
+            <span aria-hidden="true">←</span> Back to 3D World
+          </Link>
           <span className="eyebrow">
-            <span className="eyebrow-dot" /> Your neighborhood, in one place
+            <span className="eyebrow-dot" /> Digital Storefront Portal
           </span>
-          <h1>Find your next <em>local</em> favorite.</h1>
+          <h1>Browse local <em>storefronts</em> &amp; shelves.</h1>
           <p>
-            Meet the independent shops, makers, and neighborhood gems that make
-            your corner of the world feel like yours.
+            Meet the independent shops, makers, and neighborhood gems—open any
+            digital storefront to browse products, manage listings, or launch AI
+            marketing copy.
           </p>
           <div className="hero-actions">
             <a className="button button-primary" href="#business-directory">
-              Explore the directory <span aria-hidden="true">↓</span>
+              Explore storefronts <span aria-hidden="true">↓</span>
             </a>
-            <Link className="text-link" to="/register">
-              I own a business <span aria-hidden="true">↗</span>
+            <Link className="text-link" to="/register-business">
+              Open a new shop <span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>
@@ -182,7 +192,12 @@ function BusinessesListPage() {
         ) : filteredBusinesses.length > 0 ? (
           <div className="business-grid">
             {filteredBusinesses.map((business, index) => (
-              <BusinessCard key={business._id} business={business} index={index} />
+              <BusinessCard
+                key={business._id}
+                business={business}
+                index={index}
+                isOwner={Boolean(user?.id && business.ownerId === user.id)}
+              />
             ))}
           </div>
         ) : (
@@ -197,13 +212,67 @@ function BusinessesListPage() {
                 : 'Your favorite local business deserves a place here.'}
             </p>
             {!query && (
-              <Link className="button button-primary" to="/register">
+              <Link className="button button-primary" to="/register-business">
                 Register a business
               </Link>
             )}
           </div>
         )}
       </section>
+
+      {products.length > 0 && (
+        <section className="directory-section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">Fresh on local shelves</span>
+              <h2>Featured storefront items</h2>
+            </div>
+            <Link className="button button-outline" to="/ai-marketing">
+              AI Marketing Studio <span aria-hidden="true">✦</span>
+            </Link>
+          </div>
+          <div className="product-grid">
+            {products.slice(0, 6).map((product) => (
+              <article className="product-card" key={product._id}>
+                <div className="product-image">
+                  {product.image ? (
+                    <img alt="" loading="lazy" onError={(e) => { e.currentTarget.style.display = 'none' }} src={product.image} />
+                  ) : (
+                    <span aria-hidden="true">✳</span>
+                  )}
+                  <span className={`availability-pill${product.availability !== false ? '' : ' is-unavailable'}`}>
+                    <i /> {product.availability !== false ? 'Available' : 'Out of stock'}
+                  </span>
+                </div>
+                <div className="product-card-body">
+                  <div className="product-card-topline">
+                    <span className="product-category">{product.category || 'Local item'}</span>
+                    <strong className="product-price">
+                      {new Intl.NumberFormat(undefined, {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      }).format(product.price)}
+                    </strong>
+                  </div>
+                  <h4>{product.name}</h4>
+                  <p>{product.description || 'Handcrafted by a neighborhood seller.'}</p>
+                  <div className="product-card-actions">
+                    <Link className="text-button" to={`/business/${product.businessId}`}>
+                      Visit shop →
+                    </Link>
+                    <Link
+                      className="text-button"
+                      to={`/ai-marketing?productId=${product._id}&businessId=${product.businessId}`}
+                    >
+                      AI Copy ✦
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="owner-banner">
         <div className="owner-banner-mark" aria-hidden="true">
@@ -214,7 +283,7 @@ function BusinessesListPage() {
           <h2>Your business belongs in the neighborhood.</h2>
           <p>Create a storefront and help your next regular find you.</p>
         </div>
-        <Link className="button button-light" to="/register">
+        <Link className="button button-light" to="/register-business">
           Get your storefront <span aria-hidden="true">↗</span>
         </Link>
       </section>

@@ -8,10 +8,18 @@ All output is a draft requiring seller review.`;
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
+function resolveModelName(rawModel) {
+  const trimmed = String(rawModel || '').trim();
+  if (!trimmed || trimmed === 'team_confirmed_model' || /\s/.test(trimmed)) {
+    return 'gemini-2.5-flash';
+  }
+  return trimmed;
+}
+
 async function generateMarketingCopy(input) {
   const key = process.env.GEMINI_API_KEY;
-  const model = process.env.GEMINI_MODEL;
-  if (!key || !model) throw fail(503, 'AI service not configured');
+  const model = resolveModelName(process.env.GEMINI_MODEL);
+  if (!key || key === 'replace_with_secret') throw fail(503, 'AI service not configured');
 
   const prompt = `Product name: ${input.productName}
 Details: ${input.productDetails}

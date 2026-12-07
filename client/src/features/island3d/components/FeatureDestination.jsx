@@ -495,30 +495,34 @@ export function FeatureDestination({
           <DestinationSymbol id={location.id} />
         </group>
 
-        {/* Floating Label & "Press E to Explore" Prompt */}
-        {(isNear || hovered) && (
-          <Html
-            position={[0, 4.35, 0]}
-            center
-            distanceFactor={15}
-            style={{ pointerEvents: 'auto' }}
+        {/* Always-visible compact shop nameplate; expands with portal prompt when near/hovered */}
+        <Html
+          position={[0, isNear || hovered ? 4.4 : 4.05, 0]}
+          center
+          distanceFactor={15}
+          style={{ pointerEvents: 'auto' }}
+        >
+          <button
+            type="button"
+            onClick={() => onSelect?.(location.id)}
+            className={`flex cursor-pointer flex-col items-center gap-1 whitespace-nowrap rounded-xl border text-center shadow-2xl backdrop-blur-md transition hover:scale-105 ${
+              isNear || hovered
+                ? 'border-white/25 bg-slate-950/92 px-3.5 py-2'
+                : 'border-white/15 bg-slate-950/75 px-2.5 py-1'
+            }`}
           >
-            <button
-              type="button"
-              onClick={() => onSelect?.(location.id)}
-              className="flex flex-col items-center gap-1 whitespace-nowrap rounded-xl border border-white/20 bg-slate-950/90 px-3.5 py-2 text-center shadow-2xl backdrop-blur-md transition hover:scale-105"
-            >
-              <span className="text-xs font-bold tracking-wide text-white">
-                {location.label}
-              </span>
+            <span className="text-xs font-bold tracking-wide text-white">
+              {isNear || hovered ? location.label : location.shortLabel}
+            </span>
+            {(isNear || hovered) && (
               <span
                 className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${location.theme.badgeClass}`}
               >
-                Press E to Explore
+                Walk in or Press E
               </span>
-            </button>
-          </Html>
-        )}
+            )}
+          </button>
+        </Html>
       </group>
 
       {/* Pooled Rising Magical Particles */}

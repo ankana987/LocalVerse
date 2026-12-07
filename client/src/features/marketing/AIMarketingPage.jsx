@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { getProducts } from '../../services/api.js';
 import { generateMarketingCopy } from './aiMarketingApi';
 import './AIMarketingPage.css';
@@ -32,10 +33,14 @@ function BrainMark() {
 }
 
 export default function AIMarketingPage({ productId, businessId }) {
+  const [searchParams] = useSearchParams();
+  const initialProductId = productId || searchParams.get('productId') || '';
+  const initialBusinessId = businessId || searchParams.get('businessId') || '';
+
   const [products, setProducts] = useState([]);
   const [productsLoading, setProductsLoading] = useState(true);
   const [productsError, setProductsError] = useState('');
-  const [selectedProductId, setSelectedProductId] = useState(productId || '');
+  const [selectedProductId, setSelectedProductId] = useState(initialProductId);
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -47,7 +52,19 @@ export default function AIMarketingPage({ productId, businessId }) {
     let active = true;
     getProducts()
       .then((result) => {
-        if (active) setProducts(result);
+        if (!active) return;
+        setProducts(result);
+        if (initialProductId) {
+          const matched = result.find((item) => item._id === initialProductId);
+          if (matched) {
+            setSelectedProductId(matched._id);
+            setForm((current) => ({
+              ...current,
+              productName: current.productName || matched.name || '',
+              productDetails: current.productDetails || matched.description || '',
+            }));
+          }
+        }
       })
       .catch((requestError) => {
         if (active) setProductsError(requestError.message);
@@ -59,7 +76,7 @@ export default function AIMarketingPage({ productId, businessId }) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [initialProductId]);
 
   const set = (key) => (event) => {
     setForm((current) => ({ ...current, [key]: event.target.value }));
@@ -96,8 +113,8 @@ export default function AIMarketingPage({ productId, businessId }) {
       const result = await generateMarketingCopy({
         ...form,
         ...((productId || selectedProduct?._id) && { productId: productId || selectedProduct._id }),
-        ...((businessId || selectedProduct?.businessId) && {
-          businessId: businessId || selectedProduct.businessId,
+        ...((initialBusinessId || selectedProduct?.businessId) && {
+          businessId: initialBusinessId || selectedProduct.businessId,
         }),
       });
       setDraft({
@@ -139,6 +156,9 @@ export default function AIMarketingPage({ productId, businessId }) {
     <main className="page-main ai-marketing-page">
       <section className="ai-marketing-hero">
         <div className="ai-marketing-hero-copy">
+          <Link className="back-link" to="/island" style={{ marginBottom: '10px' }}>
+            <span aria-hidden="true">←</span> Back to 3D World
+          </Link>
           <span className="ai-marketing-eyebrow">
             <span className="ai-marketing-eyebrow-icon"><SparkleMark /></span>
             A little spark for your next big idea

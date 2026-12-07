@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { getProducts } from '../../services/api.js';
 import CreateGroupBuyForm from './CreateGroupBuyForm';
 import GroupBuyCard from './GroupBuyCard';
@@ -38,6 +39,9 @@ function MarketHero({ activeCount, offerCount }) {
   return (
     <section className="group-buy-hero">
       <div className="group-buy-hero-copy">
+        <Link className="back-link" to="/island" style={{ marginBottom: '12px' }}>
+          <span aria-hidden="true">←</span> Back to 3D World
+        </Link>
         <span className="market-eyebrow">
           <span className="market-eyebrow-icon"><CommunitySymbol /></span>
           Neighbors make good things happen

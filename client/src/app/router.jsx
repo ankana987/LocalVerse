@@ -7,9 +7,9 @@ import {
 } from '../features/island3d';
 
 const LOCATION_ROUTE_MAP = {
-  [DESTINATION_IDS.BUSINESS_REGISTRATION]: '/register',
-  [DESTINATION_IDS.DIGITAL_STOREFRONT]: '/',
-  [DESTINATION_IDS.NEARBY_DISCOVERY]: '/',
+  [DESTINATION_IDS.BUSINESS_REGISTRATION]: '/register-business',
+  [DESTINATION_IDS.DIGITAL_STOREFRONT]: '/storefront',
+  [DESTINATION_IDS.NEARBY_DISCOVERY]: '/discovery',
   [DESTINATION_IDS.GROUP_BUYING]: '/group-buying',
 };
 
@@ -19,7 +19,8 @@ export function IslandLandingPage() {
 
   const handleSelectLocation = (locationId) => {
     setActiveLocationId(locationId);
-    const targetRoute = LOCATION_ROUTE_MAP[locationId];
+    const location = ISLAND_LOCATIONS.find((item) => item.id === locationId);
+    const targetRoute = LOCATION_ROUTE_MAP[locationId] || location?.targetPath;
     if (targetRoute) {
       navigate(targetRoute);
     }

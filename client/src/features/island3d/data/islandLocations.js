@@ -18,6 +18,7 @@ export const ISLAND_LOCATIONS = [
     targetPath: '/register-business',
     position: [-10.5, 0.25, -7.5],
     interactRadius: 4.2,
+    enterRadius: 2.85,
     theme: {
       primary: '#10b981',
       secondary: '#fbbf24',
@@ -34,6 +35,7 @@ export const ISLAND_LOCATIONS = [
     targetPath: '/storefront',
     position: [-10.5, 0.25, 7.5],
     interactRadius: 4.2,
+    enterRadius: 2.85,
     theme: {
       primary: '#a855f7',
       secondary: '#e9d5ff',
@@ -50,6 +52,7 @@ export const ISLAND_LOCATIONS = [
     targetPath: '/discovery',
     position: [10.5, 0.25, -7.5],
     interactRadius: 4.2,
+    enterRadius: 2.85,
     theme: {
       primary: '#06b6d4',
       secondary: '#3b82f6',
@@ -66,6 +69,7 @@ export const ISLAND_LOCATIONS = [
     targetPath: '/group-buying',
     position: [10.5, 0.25, 7.5],
     interactRadius: 4.2,
+    enterRadius: 2.85,
     theme: {
       primary: '#f97316',
       secondary: '#ec4899',

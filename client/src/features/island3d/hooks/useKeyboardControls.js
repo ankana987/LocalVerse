@@ -49,6 +49,7 @@ export function useKeyboardControls({ onInteract, onToggleBoat }) {
           keysRef.current.sprint = true;
           break;
         case 'KeyE':
+        case 'Enter':
           if (!e.repeat) interactRef.current?.();
           break;
         case 'KeyF':

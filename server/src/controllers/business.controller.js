@@ -15,7 +15,12 @@ async function createBusiness(req, res) {
     return sendValidationError(res, errors);
   }
 
-  const business = await Business.create(req.body);
+  const payload = { ...req.body };
+  if (!payload.ownerId && req.user?.id) {
+    payload.ownerId = req.user.id;
+  }
+
+  const business = await Business.create(payload);
   res.status(201).json({ success: true, data: business });
 }
 

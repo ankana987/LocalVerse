@@ -13,6 +13,7 @@ export function PlayerController({
   keysRef,
   locations,
   onNearLocationChange,
+  onEnterLocation,
   onNearBoatChange,
 }) {
   const groupRef = useRef();
@@ -27,6 +28,7 @@ export function PlayerController({
   const moveDir = useMemo(() => new THREE.Vector3(), []);
 
   const lastNearLocRef = useRef(null);
+  const lastEnteredLocRef = useRef(null);
   const lastNearBoatRef = useRef(false);
   const walkPhaseRef = useRef(0);
 
@@ -120,15 +122,20 @@ export function PlayerController({
     group.position.set(state.position[0], state.position[1], state.position[2]);
     group.rotation.y = state.rotationY;
 
-    // Proximity check to 4 feature destinations
+    // Proximity check to 4 feature destinations (approach + walk-in portal entry)
     let closestId = null;
     let closestDistSq = Infinity;
+    let enteredId = null;
     for (let i = 0; i < locations.length; i += 1) {
       const loc = locations[i];
       const dx = state.position[0] - loc.position[0];
       const dz = state.position[2] - loc.position[2];
       const dSq = dx * dx + dz * dz;
       const r = loc.interactRadius || 4.2;
+      const enterR = loc.enterRadius || 2.85;
+      if (dSq <= enterR * enterR) {
+        enteredId = loc.id;
+      }
       if (dSq <= r * r && dSq < closestDistSq) {
         closestDistSq = dSq;
         closestId = loc.id;
@@ -138,6 +145,13 @@ export function PlayerController({
     if (closestId !== lastNearLocRef.current) {
       lastNearLocRef.current = closestId;
       onNearLocationChange(closestId);
+    }
+
+    if (enteredId !== lastEnteredLocRef.current) {
+      lastEnteredLocRef.current = enteredId;
+      if (enteredId) {
+        onEnterLocation?.(enteredId);
+      }
     }
 
     // Proximity check to boat for boarding
