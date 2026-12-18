@@ -10,8 +10,12 @@ Express application, and their React pages live in `client/src/features/`.
 2. Set `MONGO_URI`, `PORT`, `GEMINI_API_KEY`, and `GEMINI_MODEL` in
    `server/.env`. Keep this file private and out of version control.
 3. Start the API with `npm start` in `server/`.
-4. Start the client with `npm run dev` in `client/`. Vite proxies `/api` to
-   `http://localhost:5000`.
+4. Copy `client/.env.example` to `client/.env`, then start the client with
+   `npm run dev` in `client/`. `VITE_API_BASE_URL` sets the API URL used by the
+   frontend; `VITE_API_PROXY_TARGET` configures the optional local Vite proxy.
+   For deployment, set `VITE_API_BASE_URL` to the deployed API URL.
+5. Set `CORS_ORIGIN` in the server environment to the deployed Vercel origin.
+   It defaults to `*` for testing; use the exact frontend origin in production.
 
 ## Routes
 
